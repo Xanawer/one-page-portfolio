@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const poster = "pre.pointer-events-none[style]";
+const poster = '[data-testid="ascii-hero"] pre';
 
 test("the hero and its ASCII poster render before hydration", async ({
   browser,

@@ -290,7 +290,8 @@ function SectionFrame({
       <motion.div
         initial={{ y: 200, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ amount: 0.15, once: true }}
+        // The project timeline can be taller than six phone screens.
+        viewport={{ amount: section.id === "projects" ? "some" : 0.15, once: true }}
         className={CONTENT_PANEL_CLASS}
       >
         <SectionEyebrow index={index} id={section.id} />

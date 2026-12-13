@@ -2,7 +2,7 @@
 import Sidebar from "./_components/sidebar/Sidebar";
 import BottomBar from "./_components/sidebar/BottomBar";
 import { Suspense } from "react";
-import type { AsciiPoster } from "./_components/ascii-art/ascii-animation";
+import type { Poster } from "asciility";
 import { MotionConfig } from "framer-motion";
 import { SectionStack, useSections } from "./_components/sections/sections";
 import ChatButton from "./_components/chat/ChatButton";
@@ -10,7 +10,7 @@ import ScrollProgress from "./_components/common/ScrollProgress";
 import { AsciiBackground } from "./_components/ascii-art/AsciiLanding";
 import { AsciiWaterfall } from "./_components/ascii-art/AsciiWaterfall";
 
-export default function Portfolio({ poster }: { poster: AsciiPoster }) {
+export default function Portfolio({ poster }: { poster: Poster }) {
   const { sections, activeId, sectionRefs, scrollTo, isInView } = useSections();
   const asciiActive = activeId === null || isInView("ascii");
   const navigation = { sections, activeId, scrollTo };

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
-import AsciiPlayer from "./AsciiPlayer";
-import type { AsciiPoster } from "./ascii-animation";
+import { Ascii } from "asciility/react";
+import type { Poster } from "asciility";
 
 type BackgroundProps = {
-  poster: AsciiPoster;
+  poster: Poster;
   active: boolean;
   children?: ReactNode;
 };
@@ -16,14 +16,16 @@ export function AsciiBackground({ active, children, poster }: BackgroundProps) {
       aria-hidden="true"
     >
       {children}
+      {/* A fixed background never leaves the viewport. Hide it after the fade
+          so Asciility pauses it without remounting or fetching the clip again. */}
       <div
-        className={`absolute -inset-x-[38%] -inset-y-[22%] rotate-[-7deg] transition-opacity duration-700 sm:-inset-x-[18%] md:-inset-x-[5%] ${active ? "opacity-100" : "opacity-0"}`}
+        data-testid="ascii-hero"
+        className={`absolute -inset-x-[38%] -inset-y-[22%] rotate-[-7deg] transition-[opacity,display] transition-discrete duration-700 sm:-inset-x-[18%] md:-inset-x-[5%] ${active ? "opacity-100" : "hidden opacity-0"}`}
       >
-        <AsciiPlayer
-          source="/ascii/frames.json"
+        <Ascii
+          src="/ascii/frames.json"
           poster={poster}
-          active={active}
-          className="[&_pre]:text-fuchsia-200 [&_pre]:opacity-[0.32]"
+          className="font-extralight text-fuchsia-200 opacity-[0.32]"
         />
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,11,23,0.08)_0%,rgba(14,11,30,0.2)_55%,#0e0b1e_100%)]" />

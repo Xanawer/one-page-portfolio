@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import AsciilityPreview from "./AsciilityPreview";
 import { BrutalBadge } from "../common/BrutalBadge";
 import { PROJECTS, type ProjectEntry } from "../content/content";
 
@@ -21,7 +22,9 @@ function Project({ project, index }: { project: ProjectEntry; index: number }) {
         className="absolute left-0 top-2 h-3 w-3 -translate-x-1/2 rounded-xs border-2 border-white bg-shell transition-colors group-hover:bg-cyan-300"
       />
 
-      <div className="rounded-base border-2 border-white/80 bg-white/[0.03] p-4 backdrop-blur-[2px] transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white/[0.06] group-hover:shadow-[4px_4px_0px_rgba(103,232,249,0.9)] sm:p-5">
+      <div
+        className={`rounded-base border-2 border-white/80 bg-white/[0.03] p-4 backdrop-blur-[2px] transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white/[0.06] group-hover:shadow-[4px_4px_0px_rgba(103,232,249,0.9)] sm:p-5 ${project.preview ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_32%] lg:gap-x-5" : ""}`}
+      >
         <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="text-balance text-lg font-bold max-sm:leading-tight sm:text-xl">
             {project.title}
@@ -62,6 +65,7 @@ function Project({ project, index }: { project: ProjectEntry; index: number }) {
             </li>
           ))}
         </ul>
+        {project.preview === "asciility" && <AsciilityPreview />}
       </div>
     </motion.article>
   );

@@ -4,6 +4,7 @@ export type ContentLink = {
 };
 
 export type ProjectEntry = {
+  preview?: "asciility";
   period: string;
   title: string;
   links: ContentLink[];
@@ -26,6 +27,18 @@ export type SkillEntry = {
 };
 
 export const PROJECTS: ProjectEntry[] = [
+  {
+    period: "Dec 2026 - Present",
+    title: "Asciility",
+    preview: "asciility",
+    links: [
+      { label: "Live Demo", href: "https://xanawer.github.io/asciility/" },
+      { label: "GitHub", href: "https://github.com/Xanawer/asciility" },
+    ],
+    description:
+      "I turned the ASCII player behind this site into a TypeScript library. It converts GIFs and short videos into animated text. This ring is drawn entirely in code. Drag across it to scatter the characters.",
+    tags: ["TypeScript", "React", "Web Components"],
+  },
   {
     period: "Jun 2023 - Dec 2023",
     title: "PropertyGo: iOS Property Purchase App",
