@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 
 const ALPHANUMERIC_GLYPHS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -149,7 +149,7 @@ const evenlySpaced = (count: number, start = 0, end = 100) =>
     (_, index) => start + (index / Math.max(1, count - 1)) * (end - start),
   );
 
-export function AsciiWaterfall({
+export const AsciiWaterfall = memo(function AsciiWaterfall({
   active,
   variant,
 }: {
@@ -198,4 +198,4 @@ export function AsciiWaterfall({
       />
     </div>
   );
-}
+});

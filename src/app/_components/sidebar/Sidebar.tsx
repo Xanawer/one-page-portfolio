@@ -77,12 +77,8 @@ const Sidebar = ({ sections, activeId, scrollTo }: Props) => {
   }
 
   return (
-    <motion.aside
-      initial={{ x: "-40rem" }}
-      animate={{ x: 0 }}
-      exit={{ x: "-40rem" }}
-      transition={{ duration: 0.5, ease: [0.33, 1, 0.68, 1] }}
-      className="fixed inset-y-0 left-0 z-[99] hidden w-72 overflow-y-auto border-r border-white/10 bg-shell/40 shadow-lg backdrop-blur-xs md:flex lg:w-80"
+    <aside
+      className="portfolio-sidebar fixed inset-y-0 left-0 z-[99] hidden w-72 overflow-y-auto border-r border-white/10 bg-shell/40 shadow-lg backdrop-blur-xs md:flex lg:w-80"
     >
       <div className="flex min-h-full w-full flex-col items-center justify-center py-8">
         <div className="flex flex-col items-start justify-start px-10 *:py-2">
@@ -93,9 +89,9 @@ const Sidebar = ({ sections, activeId, scrollTo }: Props) => {
             />
             Open to opportunities
           </div>
-          <h1 className="font-mono text-sm font-semibold">
+          <p className="font-mono text-sm font-semibold">
             <i> James </i> Lim Zhong Zhi
-          </h1>
+          </p>
           <p className="relative font-mono text-xs">
             <u className="before:absolute before:-inset-1 before:bottom-0 before:z-0 before:block before:-skew-y-3 before:bg-gray-800 hover:before:bg-transparent hover:before:transition-all">
               Full-Stack Developer
@@ -146,7 +142,7 @@ const Sidebar = ({ sections, activeId, scrollTo }: Props) => {
           ))}
         </nav>
       </div>
-    </motion.aside>
+    </aside>
   );
 };
 

@@ -15,6 +15,10 @@ export type AsciiAnimation = {
   frames: AsciiFrame[];
 };
 
+export type AsciiPoster = Pick<AsciiAnimation, "width" | "height"> & {
+  text: string;
+};
+
 type AnimationInput = Partial<Omit<AsciiAnimation, "frames">> & {
   frames?: unknown;
 };
@@ -26,7 +30,15 @@ function normalizeText(text: string) {
 function frameDimensions(text: string) {
   const lines = text.split("\n");
   return {
-    width: Math.max(0, ...lines.map((line) => Array.from(line).length)),
+    // The common ASCII case needs no per-character allocation.
+    width: Math.max(
+      0,
+      ...lines.map((line) =>
+        /[\u{10000}-\u{10ffff}]/u.test(line)
+          ? Array.from(line).length
+          : line.length,
+      ),
+    ),
     height: lines.length,
   };
 }
@@ -89,8 +101,7 @@ export function parseAsciiJson(value: unknown): AsciiAnimation {
 
   if (
     dimensions.some(
-      (dimensions) =>
-        dimensions.width > width || dimensions.height > height,
+      (dimensions) => dimensions.width > width || dimensions.height > height,
     )
   ) {
     throw new Error("A frame exceeds the declared ASCII animation dimensions");

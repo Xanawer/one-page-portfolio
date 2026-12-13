@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  memo,
   useEffect,
   useRef,
   useState,
@@ -278,23 +279,14 @@ function SectionFrame({
 
   if (section.frame === "hero") {
     return (
-      <motion.div
-        id={section.id}
-        className={HERO_FRAME_CLASS}
-        ref={sectionRef}
-        aria-hidden="true"
-      >
+      <div id={section.id} className={HERO_FRAME_CLASS} ref={sectionRef}>
         <Renderer />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div
-      id={section.id}
-      ref={sectionRef}
-      className={CONTENT_FRAME_CLASS}
-    >
+    <div id={section.id} ref={sectionRef} className={CONTENT_FRAME_CLASS}>
       <motion.div
         initial={{ y: 200, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
@@ -309,11 +301,11 @@ function SectionFrame({
         <br />
         <Renderer />
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
-export function SectionStack({ sections, sectionRefs }: SectionStackProps) {
+export const SectionStack = memo(function SectionStack({ sections, sectionRefs }: SectionStackProps) {
   return (
     <>
       {sections.map((section, index) => (
@@ -326,6 +318,6 @@ export function SectionStack({ sections, sectionRefs }: SectionStackProps) {
       ))}
     </>
   );
-}
+});
 
 export type Sections = ReturnType<typeof useSections>;

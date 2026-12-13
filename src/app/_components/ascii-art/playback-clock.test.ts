@@ -32,6 +32,24 @@ describe("ASCII playback clock", () => {
     expect(frameIndexAtElapsed(finite, 10_000)).toBe(2);
   });
 
+  it("schedules only the time remaining to the next frame, even after a late tick", () => {
+    const clock = new PlaybackClock();
+    const variable = parseAsciiJson({
+      frames: [
+        { text: "a", durationMs: 40 },
+        { text: "b", durationMs: 120 },
+      ],
+    });
+    clock.play(1000);
+    expect(clock.frame(variable, 1000)).toEqual({ index: 0, nextInMs: 40 });
+    expect(clock.frame(variable, 1055)).toEqual({ index: 1, nextInMs: 105 });
+    expect(clock.frame(variable, 1320)).toEqual({ index: 0, nextInMs: 40 });
+    expect(clock.frame({ ...variable, loop: false }, 1055)).toEqual({
+      index: 1,
+      nextInMs: null,
+    });
+  });
+
   it("preserves elapsed position across pause and resume", () => {
     const clock = new PlaybackClock();
     clock.play(1_000);

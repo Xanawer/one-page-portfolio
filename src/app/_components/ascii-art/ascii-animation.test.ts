@@ -18,6 +18,10 @@ describe("ASCII animation parsing", () => {
     expect(animation.frames[0]?.text).toBe("XX\nX");
   });
 
+  it("counts supplementary characters once when sizing the poster", () => {
+    expect(parseAsciiJson(["a🌟b", "XY"]).width).toBe(3);
+  });
+
   it("accepts structured frames and per-frame durations", () => {
     const animation = parseAsciiJson({
       width: 4,

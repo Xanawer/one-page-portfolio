@@ -2,7 +2,6 @@ import "@simple/styles/globals.css";
 
 import { type Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ClerkProvider } from "@clerk/nextjs";
 import { Analytics } from "@vercel/analytics/react";
 
 const siteDescription =
@@ -62,11 +61,9 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-shell">
-        <ClerkProvider>
-          <SpeedInsights />
-          <Analytics />
-          {children}
-        </ClerkProvider>
+        <SpeedInsights />
+        <Analytics />
+        {children}
       </body>
     </html>
   );
