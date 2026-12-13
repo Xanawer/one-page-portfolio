@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy — Offload Drive</title>
+    <meta
+      name="description"
+      content="How Offload Drive accesses, uses, stores and shares Google Drive data, and how to revoke access or delete checkpoints."
+    />
+    <link rel="canonical" href="https://www.jameslimzz.me/offload/privacy" />
+    <link rel="icon" href="/offload/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/offload/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/offload/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap mast">
+      <a class="brand" href="/offload"
+        ><img src="/offload/mark.svg" alt="" width="34" height="34" />Offload
+        Drive</a
+      >
+      <nav aria-label="Main">
+        <a href="/offload#workflow">How it works</a>
+        <a href="/offload/privacy" aria-current="page">Privacy policy</a>
+        <a class="contact" href="mailto:hello@jameslimzz.me"
+          >Contact <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main" class="wrap policy">
+      <header>
+        <p class="eyebrow">Offload Drive</p>
+        <h1>Privacy policy</h1>
+        <p>Effective <time datetime="2026-12-13">13 December 2026</time></p>
+      </header>
+      <div class="document">
+        <nav aria-label="On this page">
+          <a href="#scope">Drive permissions</a>
+          <a href="#use">Data and purpose</a>
+          <a href="#sharing">Sharing</a>
+          <a href="#storage">Storage and security</a>
+          <a href="#control">Revocation and deletion</a>
+          <a href="#contact">Website and contact</a>
+        </nav>
+        <article>
+          <p class="summary">
+            <a href="/offload">Offload Drive</a> is an optional backup feature
+            of Offload, a command-line tool by James Lim. You choose which jobs
+            to back up. The backups go to your Google Drive.
+          </p>
+          <h2 id="scope">Drive permissions</h2>
+          <p>
+            Offload Drive asks for the Google Drive
+            <code>drive.file</code> permission. Google allows the app to see,
+            create, edit and delete files it creates and files you open or share
+            with it. This is per-file access, not access to your entire Drive.
+            The permission is not limited to a single folder.
+          </p>
+          <p>
+            Offload uses this access to create its backup folder, save
+            checkpoints, list available backups, verify their contents and
+            restore files at your request. It can also copy a checkpoint when
+            you migrate to another OAuth client. Signing in to Google Colab is a
+            separate step.
+          </p>
+          <h2 id="use">Data and purpose</h2>
+          <p>
+            A checkpoint is a ZIP archive. It contains the project files you
+            selected, the command and job settings, and any requested outputs or
+            build cache included in the backup. These files may contain private
+            code or data. Review them before you approve a transfer.
+          </p>
+          <p>
+            Offload uses file and folder metadata, such as names, IDs, sizes and
+            checksums, to locate and verify backups. It checks Drive storage
+            information to confirm the connection works. Google supplies OAuth
+            tokens so the command-line tool can act on your instructions,
+            including jobs you schedule.
+          </p>
+          <h2 id="sharing">Sharing</h2>
+          <p>
+            Your computer and any controller you configure transfer checkpoints
+            to and from Google Drive using rclone. When you approve a remote
+            build, the selected input files and command go to the configured
+            controller or compute service, such as Google Colab. Restoring a
+            checkpoint does not run its code or automatically send it to a new
+            compute job.
+          </p>
+          <p>
+            Offload has no central backup server operated by the developer. Your
+            device, hosting provider, Drive and compute provider process data
+            according to your setup. A folder’s existing sharing settings may
+            give others access to its contents.
+          </p>
+          <p>
+            Offload does not sell Google user data, use it for advertising or
+            use it to train AI models. Offload Drive’s use and transfer of
+            information received from Google APIs adhere to the
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              >Google API Services User Data Policy</a
+            >, including the Limited Use requirements.
+          </p>
+          <h2 id="storage">Storage and security</h2>
+          <p>
+            By default, Drive backups are stored under
+            <code>Offload/checkpoints/</code>. Your computer and controller may
+            retain source snapshots, results, caches, job records and logs.
+            Private configuration files on each connected device store its Drive
+            tokens. A client migration may retain the prior login to restore
+            older backups.
+          </p>
+          <p>
+            Offload uses HTTPS for Google Drive transfers and SSH for controller
+            transfers. The Drive login is not included in a checkpoint or
+            mounted on the temporary build machine. Offload restricts local
+            access to its state files, but does not add its own encryption to
+            Drive configuration files or ZIP archives. Protect the devices and
+            accounts that hold them.
+          </p>
+          <h2 id="control">Revocation and deletion</h2>
+          <p>
+            Backups stay in Drive until you remove them or your storage
+            provider’s retention rules apply. An optional cleanup policy on the
+            controller can remove eligible local copies after checking the Drive
+            backup. It does not remove Drive files or separately downloaded
+            results.
+          </p>
+          <ul>
+            <li>
+              <strong>Disconnect.</strong> Open
+              <a href="https://myaccount.google.com/connections"
+                >Google Account connections</a
+              >, choose Offload Drive and remove its access. Revoke any previous
+              backup client separately if you no longer need it. Revocation does
+              not delete saved files.
+            </li>
+            <li>
+              <strong>Delete backups.</strong> Remove the relevant archives from
+              Google Drive, including any earlier migration copies. To delete
+              them immediately, remove those items from the trash as well.
+            </li>
+            <li>
+              <strong>Delete device copies.</strong> Stop pending jobs first.
+              Remove the corresponding job files, downloaded results and
+              unneeded Drive configurations from each computer or controller you
+              manage. Check for other copies before deleting anything you may
+              need.
+            </li>
+          </ul>
+          <h2 id="contact">Website and contact</h2>
+          <p>
+            These information pages don’t sign you in to Google, request your
+            files or run analytics scripts. The web host, Vercel, may process
+            technical request data, such as IP addresses and browser
+            information, to deliver and protect the site.
+          </p>
+          <p>
+            For questions or help with deletion, contact James Lim at
+            <a href="mailto:hello@jameslimzz.me">hello@jameslimzz.me</a>. Please
+            don’t send authorization codes, tokens or private archives. Changes
+            to this policy will appear here with an updated effective date.
+          </p>
+          <a class="inline" href="/offload">← Back to Offload Drive</a>
+        </article>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>Offload Drive by <a href="/">James Lim</a></span>
+      <a href="/offload">Overview</a>
+      <a href="mailto:hello@jameslimzz.me">hello@jameslimzz.me</a>
+    </footer>
+  </body>
+</html>

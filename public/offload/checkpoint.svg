@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 470" fill="none">
+  <title>A project folder and its verified files above a remote build server</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="64" height="32" x="2" y="4">
+      <path d="M0 0 64 32M64 0 0 32" stroke="#B6C6EC" stroke-width=".85"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".6" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="edges"><ellipse fill="url(#fade)" cx="290" cy="245" rx="317" ry="231"/></mask>
+    <linearGradient id="lid" x2=".85" y2=".85"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#C6DAFF"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#618CFF"/><stop offset=".85" stop-color="#2651E1"/></linearGradient>
+    <linearGradient id="side" x2="1" y2=".4"><stop stop-color="#0E2799"/><stop offset="1" stop-color="#2958DE"/></linearGradient>
+    <linearGradient id="folder" x2=".45" y2="1"><stop stop-color="#FFAA56"/><stop offset=".52" stop-color="#FF8538"/><stop offset="1" stop-color="#FF641E"/></linearGradient>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#14329B" stroke-width="1"/></pattern>
+    <g id="rack" stroke="#122D88" stroke-width="2.1" stroke-linejoin="round">
+      <path d="M124 261 290 344 456 261v33q0 6-6 9l-154 77q-6 3-12 0l-154-77q-6-3-6-9Z" fill="url(#front)"/>
+      <path d="M290 344v37q3 .5 6-1l154-77q6-3 6-9v-33Z" fill="url(#side)"/>
+      <path d="M130 254 284 177q6-3 12 0l154 77q12 6 0 12l-154 77q-6 3-12 0l-154-77q-12-6 0-12Z" fill="url(#lid)"/>
+      <path d="m132 271 152 76" stroke="#99C6FF" stroke-width="1.6"/>
+      <g transform="matrix(1 .5 0 1 140 289)" stroke-width="1.5">
+        <circle r="4" fill="#FF913C"/><circle cx="13" r="4" fill="#E1F3FF"/>
+        <rect x="39" y="-4" width="91" height="8" rx="4" fill="#0B2589"/>
+        <path d="M43 2h83" stroke="#729BFF"/>
+      </g>
+      <path d="M320 344v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15m7-18.5v15" stroke="#081E7A" stroke-width="3" stroke-linecap="round"/>
+      <path d="m422 302 18-9v6l-18 9Z" fill="#AECFFF" stroke-width="1.4"/>
+    </g>
+    <g id="node" stroke="#1536A1" stroke-width="1.9" stroke-linejoin="round">
+      <path d="m0-12 18 9v20L0 26l-18-9V-3Z" fill="#709CFF"/><path d="M0 6v20l18-9V-3Z" fill="#2853E1"/><path d="m0-12 18 9L0 6l-18-9Z" fill="#E1ECFF"/>
+    </g>
+    <path id="cross" d="M-5 0H5M0-5V5" stroke="#6280D0" stroke-width="1.5"/>
+  </defs>
+  <path fill="url(#grid)" mask="url(#edges)" d="M0 0h580v470H0Z"/>
+  <g stroke="#3864E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m170 319-60 30-61-30m345 26 64 32 74-37M433 253l82-41-58-29v-55M202 224l-97-48-52 26v36" stroke-dasharray="5 6"/>
+    <path d="m191 385-44 22-69-34m302 27 55 28 36-18" opacity=".65"/>
+    <g fill="#FBFCFF"><ellipse cx="49" cy="319" rx="6" ry="3.5"/><ellipse cx="532" cy="340" rx="6" ry="3.5"/><ellipse cx="78" cy="373" rx="5" ry="3"/><ellipse cx="471" cy="410" rx="5" ry="3"/></g>
+  </g>
+  <use href="#cross" x="97" y="100"/><use href="#cross" x="513" y="260"/><use href="#cross" x="394" y="63"/><use href="#cross" x="190" y="425"/>
+  <path d="m139 364 153-77 167 83-154 77Z" fill="#C9D9FF"/>
+  <path d="m139 364 153-77 167 83-154 77Z" fill="url(#hatch)" opacity=".38"/>
+  <use href="#rack" y="51"/>
+  <path d="m141 304 149 74 149-74v13l-149 74-149-74Z" fill="#0A206D" stroke="#102979" stroke-width="2"/>
+  <use href="#rack"/>
+  <path d="m147 260 143-71 143 71-143 72Z" stroke="#88A6EB" stroke-width="1.5"/>
+  <path d="m177 224 48-24 178 90-48 24Z" fill="#6B92F0" opacity=".42"/>
+  <path d="M166 206v40m198 55v17m45-39v13" stroke="#2954C9" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <!-- Back cover and three sheets of the snapshot. -->
+  <g stroke="#182E70" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M165 198 211 175V43q0-11 10-6l52 26q6 3 9 10l6 15 113 56q8 4 8 14v111q0 8-7 12l-40 20Z" fill="#F46C24"/>
+    <path d="m165 198 46-23 198 99-47 27Z" fill="#BB4114"/>
+    <path d="M198 193V52q0-7 7-4l185 92v139Z" fill="#9EBBFF"/>
+    <path d="M186 197V59q0-8 7-5l186 93v138Z" fill="#D2E1FF"/>
+    <path d="M174 198V65q0-8 8-4l184 92v138Z" fill="#FBFDFF"/>
+    <path d="m190 81 41 20m-41-10 73 36m-23-21 49 24" stroke="#4F77DC" stroke-width="3.4"/>
+    <path d="m352 283 57-21v7q0 8-7 12l-40 20Z" fill="#EC5919"/>
+    <!-- Front cover. -->
+    <path d="M357 300 174 209q-8-4-9-12L149 93q-2-11 8-6l65 32q6 3 9 10l6 12q2 5 7 7l95 48q7 3 8 11l16 84q2 12-6 9Z" fill="url(#folder)"/>
+    <path d="m154 93 66 32q5 3 7 8l6 12q3 5 9 8l95 47q5 2 6 9l2 11" stroke="#FFD292" stroke-width="2.4"/>
+    <path d="m172 172 3 21q.5 5 5 7l39 20" stroke="#DD5216" stroke-width="2"/>
+  </g>
+  <g transform="matrix(1 .5 .15 1 257 206)">
+    <circle r="26" fill="#FFF9F1" stroke="#203272" stroke-width="2.3"/>
+    <path d="m-12-1 8 9L12-9" stroke="#204BD3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <use href="#node" x="53" y="241"/><use href="#node" x="457" y="110"/><use href="#node" transform="translate(458 366) scale(.74)"/>
+</svg>

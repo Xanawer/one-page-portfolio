@@ -51,6 +51,13 @@ const config = {
   turbopack: {
     root: process.cwd(),
   },
+  // Static OAuth information pages, independent of the portfolio's React shell.
+  async rewrites() {
+    return [
+      { source: "/offload", destination: "/offload/index.html" },
+      { source: "/offload/privacy", destination: "/offload/privacy.html" },
+    ];
+  },
   async headers() {
     return [
       {
