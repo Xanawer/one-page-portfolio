@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Github, Linkedin, Mail } from "lucide-react";
+import { Check, Copy, Mail } from "lucide-react";
+import { Github, Linkedin } from "../common/social-icons";
 import DottedButton from "../common/DottedButton";
 
 const EMAIL = "hello@jameslimzz.me";
@@ -50,7 +51,7 @@ function CopyEmail() {
         type="button"
         onClick={copy}
         aria-label={copied ? "Email copied" : "Copy email address"}
-        className="rounded-base border-2 border-white/40 p-1 text-white/70 transition-all hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+        className="rounded-base border-2 border-white/40 p-1 text-white/70 transition-all hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-300"
       >
         {copied ? (
           <Check size={14} aria-hidden="true" />
@@ -68,7 +69,7 @@ function CopyEmail() {
 export default function Contact() {
   return (
     <div className="mt-2 space-y-6">
-      <p className="max-w-prose text-pretty text-sm leading-relaxed text-gray-200 sm:text-base">
+      <p className="max-w-prose text-pretty text-sm text-gray-200 max-sm:leading-relaxed sm:text-base">
         Interested in working together or just want to say hi? Reach out —
         I&apos;d love to hear from you.
       </p>

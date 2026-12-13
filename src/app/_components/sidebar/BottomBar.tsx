@@ -15,7 +15,7 @@ export default function BottomBar({ sections, activeId, scrollTo }: Props) {
         <header className="flex shrink-0 items-center gap-1.5 border-r-2 border-r-black pr-3 font-mono text-sm font-semibold">
           <span
             aria-hidden="true"
-            className="inline-block h-2 w-2 rounded-sm bg-gradient-to-br from-violet-600 to-indigo-600"
+            className="inline-block h-2 w-2 rounded-xs bg-linear-to-br from-violet-600 to-indigo-600"
           />
           J.LZZ
         </header>

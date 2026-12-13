@@ -4,7 +4,7 @@ import path from "path";
 export default defineConfig({
   resolve: {
     alias: {
-      "@simple": path.resolve(__dirname, "src"),
+      "@simple": path.resolve(import.meta.dirname, "src"),
     },
   },
   test: {

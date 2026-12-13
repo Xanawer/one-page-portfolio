@@ -33,7 +33,7 @@ const Chip = ({ text, selected, onSelect }: ChipProps) => {
         selected
           ? "text-white"
           : "text-darkBg hover:bg-slate-700 hover:text-slate-200"
-      } relative shrink-0 rounded-md px-2.5 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600`}
+      } relative shrink-0 rounded-md px-2.5 py-1 text-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-600`}
     >
       <span className="relative z-10">{text}</span>
       {selected && (
@@ -41,7 +41,7 @@ const Chip = ({ text, selected, onSelect }: ChipProps) => {
           data-active-chip
           layoutId="pill-tab"
           transition={{ type: "spring", duration: 0.5 }}
-          className="absolute inset-0 z-0 rounded-md bg-gradient-to-r from-violet-600 to-indigo-600"
+          className="absolute inset-0 z-0 rounded-md bg-linear-to-r from-violet-600 to-indigo-600"
         ></motion.span>
       )}
     </button>

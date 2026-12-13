@@ -1,6 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source("../");
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --color-main: #88aaee;
+  --color-mainAccent: #4d80e6;
+  --color-overlay: rgba(0, 0, 0, 0.8);
+  --color-shell: #0e0b1e;
+  --color-bg: #dfe5f2;
+  --color-text: #000;
+  --color-border: #000;
+  --color-darkBg: #272933;
+  --color-darkText: #eeefe9;
+  --color-darkBorder: #000;
+  --radius-base: 5px;
+  --shadow-light: 4px 4px 0 0 #000;
+  --shadow-dark: 4px 4px 0 0 #000;
+  --font-weight-base: 500;
+  --font-weight-heading: 700;
+}
 
 @layer base {
   html {
@@ -10,6 +32,11 @@
 
   body {
     @apply min-w-0 overflow-x-hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 
   ::selection {

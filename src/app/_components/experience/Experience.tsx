@@ -13,7 +13,7 @@ export default function Experience() {
           <article className="experience-card rounded-base border-2 border-white/80 bg-white/[0.03] p-4 backdrop-blur-[2px] transition-colors hover:border-white hover:bg-white/[0.06] sm:p-5">
             <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
               <div className="min-w-0">
-                <h3 className="text-balance text-lg font-bold leading-tight sm:text-xl">
+                <h3 className="text-balance text-lg font-bold max-sm:leading-tight sm:text-xl">
                   {experience.title}
                 </h3>
                 <p className="mt-1 text-sm text-gray-200">{experience.role}</p>

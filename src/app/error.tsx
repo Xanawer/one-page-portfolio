@@ -16,7 +16,7 @@ export default function Error({
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-shell px-4 text-center font-mono">
-      <pre className="text-main text-xs leading-tight sm:text-sm">
+      <pre className="text-main text-xs max-sm:leading-tight sm:text-sm">
         {`
  (╯°□°)╯︵ ┻━┻
 `}

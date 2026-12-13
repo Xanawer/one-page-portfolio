@@ -49,7 +49,7 @@ $$ |  $$ |$$  __$$ |$$ | $$ | $$ |$$   ____| \\____$$\\       $$ |      $$ |$$ |
  \\______\/  \\_______|\\__| \\__| \\__| \\_______|\\_______\/       \\________|\\__|\\__| \\__| \\__|`}</code>
       </pre>
       <div className="mt-6 h-1 w-20 bg-cyan-300" aria-hidden="true" />
-      <p className="mt-5 max-w-md text-pretty font-mono text-xs leading-relaxed text-gray-300 sm:text-sm">
+      <p className="mt-5 max-w-md text-pretty font-mono text-xs text-gray-300 max-sm:leading-relaxed sm:text-sm">
         Building fast, expressive web apps with TypeScript, React and a weakness
         for well-timed animation.
       </p>

@@ -4,7 +4,7 @@ import { BrutalButton } from "@simple/app/_components/common/BrutalButton";
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-shell px-4 text-center font-mono">
-      <pre className="text-main text-xs leading-tight sm:text-sm">
+      <pre className="text-main text-xs max-sm:leading-tight sm:text-sm">
         {`
  ／l、
 （ﾟ､ ｡ ７   404

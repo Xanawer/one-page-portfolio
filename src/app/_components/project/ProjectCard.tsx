@@ -18,12 +18,12 @@ function Project({ project, index }: { project: ProjectEntry; index: number }) {
       {/* timeline marker */}
       <span
         aria-hidden="true"
-        className="absolute left-0 top-2 h-3 w-3 -translate-x-1/2 rounded-sm border-2 border-white bg-shell transition-colors group-hover:bg-cyan-300"
+        className="absolute left-0 top-2 h-3 w-3 -translate-x-1/2 rounded-xs border-2 border-white bg-shell transition-colors group-hover:bg-cyan-300"
       />
 
       <div className="rounded-base border-2 border-white/80 bg-white/[0.03] p-4 backdrop-blur-[2px] transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white/[0.06] group-hover:shadow-[4px_4px_0px_rgba(103,232,249,0.9)] sm:p-5">
         <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-balance text-lg font-bold leading-tight sm:text-xl">
+          <h2 className="text-balance text-lg font-bold max-sm:leading-tight sm:text-xl">
             {project.title}
           </h2>
           <span className="shrink-0 font-mono text-xs italic text-gray-400">
@@ -42,7 +42,7 @@ function Project({ project, index }: { project: ProjectEntry; index: number }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/link rounded-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="group/link rounded-base focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               <BrutalBadge className="gap-1 transition-transform group-hover/link:-translate-y-0.5">
                 {link.label}
@@ -80,7 +80,7 @@ export default function ProjectCard() {
         {/* timeline rail */}
         <span
           aria-hidden="true"
-          className="absolute inset-y-2 left-0 w-0.5 bg-gradient-to-b from-white/70 via-white/30 to-transparent"
+          className="absolute inset-y-2 left-0 w-0.5 bg-linear-to-b from-white/70 via-white/30 to-transparent"
         />
         <div className="flex flex-col gap-6">
           {PROJECTS.map((project, index) => (

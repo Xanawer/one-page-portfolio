@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { prettyDate } from "@simple/app/_utils/logic";
 import { motion } from "framer-motion";
 import { memo } from "react";

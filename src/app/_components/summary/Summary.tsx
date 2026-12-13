@@ -11,11 +11,11 @@ const FACTS = [
 export default function Summary() {
   return (
     <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
-      <p className="text-pretty text-sm leading-relaxed text-gray-200 sm:text-base">
+      <p className="text-pretty text-sm text-gray-200 max-sm:leading-relaxed sm:text-base">
         Tinkering with computers since I was a child. My first program was a
         script for botting on{" "}
         <motion.span
-          className="pointer-events-auto rounded-sm bg-fuchsia-500/20 px-1 text-fuchsia-200 underline decoration-fuchsia-300/60 decoration-dotted underline-offset-4"
+          className="pointer-events-auto rounded-xs bg-fuchsia-500/20 px-1 text-fuchsia-200 underline decoration-fuchsia-300/60 decoration-dotted underline-offset-4"
           style={{
             cursor: "url('/mushroom_small.png'), auto",
           }}
