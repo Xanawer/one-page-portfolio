@@ -29,8 +29,16 @@ export function createChatInbox(store: ChatStore) {
       if (message.length === 0 || message.length > MAX_MESSAGE_LENGTH) {
         return { ok: false as const, reason: "invalid" as const };
       }
-      if (replyingTo !== undefined && viewer.role !== "admin") {
-        return { ok: false as const, reason: "unauthorized" as const };
+      let targetUserId = viewer.userId;
+      if (replyingTo !== undefined) {
+        if (viewer.role !== "admin") {
+          return { ok: false as const, reason: "unauthorized" as const };
+        }
+        const trimmedTarget = replyingTo.trim();
+        if (trimmedTarget.length === 0) {
+          return { ok: false as const, reason: "invalid" as const };
+        }
+        targetUserId = trimmedTarget;
       }
       if (viewer.role !== "admin") {
         // NOTE: this count-then-insert is intentionally non-atomic. Two
@@ -45,7 +53,7 @@ export function createChatInbox(store: ChatStore) {
         }
       }
       const chat = await store.insert({
-        userId: replyingTo ?? viewer.userId,
+        userId: targetUserId,
         message,
         isAdmin: viewer.role === "admin",
       });

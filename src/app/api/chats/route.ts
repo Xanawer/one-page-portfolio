@@ -21,6 +21,10 @@ const STATUS_BY_REASON: Record<ChatInboxError, number> = {
   invalid: 400,
 };
 
+const PRIVATE_NO_STORE = {
+  "Cache-Control": "private, no-store, max-age=0",
+} as const;
+
 async function currentViewer(): Promise<Viewer> {
   const { userId, sessionClaims } = await auth();
   return {
@@ -30,13 +34,26 @@ async function currentViewer(): Promise<Viewer> {
 }
 
 function errorResponse(reason: ChatInboxError) {
-  return Response.json({ reason }, { status: STATUS_BY_REASON[reason] });
+  const headers: Record<string, string> = { ...PRIVATE_NO_STORE };
+  if (reason === "rate_limited") headers["Retry-After"] = "60";
+  return Response.json(
+    { reason },
+    { status: STATUS_BY_REASON[reason], headers },
+  );
 }
 
 export async function GET() {
-  const result = await inbox.list(await currentViewer());
-  if (!result.ok) return errorResponse(result.reason);
-  return Response.json(result.view);
+  try {
+    const result = await inbox.list(await currentViewer());
+    if (!result.ok) return errorResponse(result.reason);
+    return Response.json(result.view, { headers: PRIVATE_NO_STORE });
+  } catch (error) {
+    console.error("GET /api/chats failed:", error);
+    return Response.json(
+      { reason: "internal_error" },
+      { status: 500, headers: PRIVATE_NO_STORE },
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -44,13 +61,24 @@ export async function POST(request: Request) {
   try {
     body = sendRequestSchema.parse(await request.json());
   } catch {
-    return Response.json({ reason: "invalid" }, { status: 400 });
+    return errorResponse("invalid");
   }
-  const result = await inbox.send(
-    await currentViewer(),
-    body.message,
-    body.replyingTo,
-  );
-  if (!result.ok) return errorResponse(result.reason);
-  return Response.json(result.chat);
+  try {
+    const result = await inbox.send(
+      await currentViewer(),
+      body.message,
+      body.replyingTo,
+    );
+    if (!result.ok) return errorResponse(result.reason);
+    return Response.json(result.chat, {
+      status: 201,
+      headers: PRIVATE_NO_STORE,
+    });
+  } catch (error) {
+    console.error("POST /api/chats failed:", error);
+    return Response.json(
+      { reason: "internal_error" },
+      { status: 500, headers: PRIVATE_NO_STORE },
+    );
+  }
 }

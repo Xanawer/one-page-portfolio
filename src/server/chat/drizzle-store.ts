@@ -1,7 +1,8 @@
 import "server-only";
-import { and, desc, eq, gt } from "drizzle-orm";
+import { and, count, desc, eq, gte } from "drizzle-orm";
 import { db } from "../db";
 import { chats } from "../db/schema";
+import { groupChatsByUser } from "./group";
 import type { ChatStore } from "./types";
 
 export function createDrizzleStore(): ChatStore {
@@ -27,26 +28,25 @@ export function createDrizzleStore(): ChatStore {
     },
 
     async listAllGrouped() {
-      const allUsers = await db
-        .selectDistinct({ userId: chats.userId })
-        .from(chats);
-      return Promise.all(
-        allUsers.map(async (user) => ({
-          userId: user.userId,
-          chats: await db.query.chats.findMany({
-            where: eq(chats.userId, user.userId),
-            orderBy: desc(chats.createdAt),
-          }),
-        })),
-      );
+      const rows = await db
+        .select({
+          id: chats.id,
+          userId: chats.userId,
+          message: chats.message,
+          isAdmin: chats.isAdmin,
+          createdAt: chats.createdAt,
+        })
+        .from(chats)
+        .orderBy(desc(chats.createdAt));
+      return groupChatsByUser(rows);
     },
 
     async countRecent(userId, since) {
-      const recent = await db.query.chats.findMany({
-        where: and(eq(chats.userId, userId), gt(chats.createdAt, since)),
-        columns: { id: true },
-      });
-      return recent.length;
+      const [row] = await db
+        .select({ total: count() })
+        .from(chats)
+        .where(and(eq(chats.userId, userId), gte(chats.createdAt, since)));
+      return row?.total ?? 0;
     },
   };
 }
