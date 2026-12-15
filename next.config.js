@@ -11,7 +11,7 @@ await import("./src/env.js");
  *  - Clerk (auth widgets + API)
  *  - Vercel Analytics / Speed Insights
  *  - the inline JSON-LD <script> in layout.tsx ('unsafe-inline')
- *  - framer-motion inline styles ('unsafe-inline')
+ *  - inline styles ('unsafe-inline')
  */
 const cspReportOnly = [
   "default-src 'self'",
@@ -42,14 +42,40 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
   },
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin-allow-popups",
+  },
+  {
+    key: "Cross-Origin-Resource-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "X-DNS-Prefetch-Control",
+    value: "on",
+  },
   { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
 ];
 
+const LONG_CACHE = "public, max-age=604800, stale-while-revalidate=31536000";
+const IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
+
 /** @type {import("next").NextConfig} */
 const config = {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  compress: true,
   allowedDevOrigins: ["vps-b4b3175e.tail2805e1.ts.net"],
   turbopack: {
     root: process.cwd(),
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
+  },
+  experimental: {
+    inlineCss: true,
+    optimizePackageImports: ["lucide-react"],
   },
   // Static OAuth information pages, independent of the portfolio's React shell.
   async rewrites() {
@@ -63,6 +89,26 @@ const config = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/ascii/:path*",
+        headers: [{ key: "Cache-Control", value: LONG_CACHE }],
+      },
+      {
+        source: "/offload/geist.woff2",
+        headers: [{ key: "Cache-Control", value: IMMUTABLE_CACHE }],
+      },
+      {
+        source: "/offload/:file(site\\.css|mark\\.svg|checkpoint\\.svg)",
+        headers: [{ key: "Cache-Control", value: LONG_CACHE }],
+      },
+      {
+        source: "/:file(favicon\\.ico|mushroom_small\\.png|hutchinson\\.jpg|hutchinson2\\.jpg)",
+        headers: [{ key: "Cache-Control", value: LONG_CACHE }],
+      },
+      {
+        source: "/api/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }],
       },
     ];
   },
