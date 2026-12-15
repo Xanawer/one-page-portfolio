@@ -1,8 +1,7 @@
 "use client";
 
 import type { ChatMessage, ListView } from "@simple/server/chat";
-import { useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { useEffect, useState, type FormEvent } from "react";
 import ChatBubble from "./ChatBubble";
 import {
   ClerkProvider,
@@ -13,6 +12,8 @@ import {
 import { BrutalButton } from "../common/BrutalButton";
 
 type ChatDto = Omit<ChatMessage, "createdAt"> & { createdAt: string };
+
+const MAX_MESSAGE_LENGTH = 1024;
 
 const ERROR_TEXT: Record<string, string> = {
   rate_limited: "Slow down — try again in a minute.",
@@ -40,6 +41,7 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
   const [chats, setChats] = useState<ChatDto[]>([]);
   const [chatText, setChatText] = useState("");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     if (!isSignedIn) return;
@@ -67,6 +69,8 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
   }, [isSignedIn]);
 
   async function sendChat(message: string) {
+    if (sending) return;
+    setSending(true);
     setError("");
     try {
       const res = await fetch("/api/chats", {
@@ -75,16 +79,27 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
         body: JSON.stringify({ message }),
       });
       if (!res.ok) {
-        const data = (await res.json()) as { reason?: string };
+        const data = (await res.json().catch(() => ({}))) as {
+          reason?: string;
+        };
         setError(ERROR_TEXT[data.reason ?? ""] ?? "Something went wrong.");
         return;
       }
       const chat = (await res.json()) as ChatDto;
       setChats((prevChats) => [chat, ...prevChats]);
+      setChatText("");
     } catch (e) {
       console.error(e);
       setError("Something went wrong.");
+    } finally {
+      setSending(false);
     }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (chatText.trim() === "") return;
+    void sendChat(chatText);
   }
 
   return (
@@ -108,7 +123,11 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
           Close
         </BrutalButton>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto bg-bg dark:bg-darkBg">
+      <div
+        role="log"
+        aria-live="polite"
+        className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto bg-bg dark:bg-darkBg"
+      >
         {isSignedIn ? (
           <>
             {chats.length === 0 && (
@@ -118,17 +137,15 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
                 </p>
               </div>
             )}
-            <AnimatePresence>
-              {chats.map((chat) => (
-                <ChatBubble
-                  key={`chatbubble-${chat.id}`}
-                  message={chat.message}
-                  sender={chat.isAdmin ? "Admin" : "Me"}
-                  createdAt={chat.createdAt}
-                  isAdmin={chat.isAdmin}
-                />
-              ))}
-            </AnimatePresence>
+            {chats.map((chat) => (
+              <ChatBubble
+                key={`chatbubble-${chat.id}`}
+                message={chat.message}
+                sender={chat.isAdmin ? "Admin" : "Me"}
+                createdAt={chat.createdAt}
+                isAdmin={chat.isAdmin}
+              />
+            ))}
           </>
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-4">
@@ -145,43 +162,39 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
         )}
       </div>
       {isSignedIn && (
-        <div className="flex shrink-0 flex-row items-center justify-between border-t-2 border-border bg-white px-3 py-3 dark:border-darkBorder dark:bg-darkBg">
+        <form
+          onSubmit={handleSubmit}
+          className="flex shrink-0 flex-row items-center justify-between border-t-2 border-border bg-white px-3 py-3 dark:border-darkBorder dark:bg-darkBg"
+        >
           <div className="flex w-full flex-col">
             {error !== "" && (
-              <p className="pb-1 font-mono text-xs text-red-500">{error}</p>
+              <p role="alert" className="pb-1 font-mono text-xs text-red-500">
+                {error}
+              </p>
             )}
             <div className="flex min-w-0 flex-row items-center">
               <input
                 placeholder="Write a message"
                 aria-label="Message"
                 type="text"
+                maxLength={MAX_MESSAGE_LENGTH}
+                disabled={sending}
                 className="w-full flex-1 rounded-base border-2 border-border bg-white px-2 py-1 font-mono font-base text-text placeholder:text-black/50 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:border-darkBorder dark:bg-darkBg dark:text-darkText dark:placeholder:text-darkText/50"
                 value={chatText}
-                onChange={(e) => {
-                  setChatText(e.target.value);
-                }}
-                onKeyUp={(e) => {
-                  if (e.key === "Enter" && chatText.trim() !== "") {
-                    void sendChat(chatText);
-                    setChatText("");
-                  }
-                }}
-              ></input>
+                onChange={(e) => setChatText(e.target.value)}
+              />
               <BrutalButton
+                type="submit"
+                disabled={sending || chatText.trim() === ""}
                 className="ml-2 shrink-0 font-mono sm:ml-3"
                 size="sm"
                 title="Send Chat"
-                onClick={() => {
-                  if (chatText.trim() === "") return;
-                  void sendChat(chatText);
-                  setChatText("");
-                }}
               >
-                Send
+                {sending ? "..." : "Send"}
               </BrutalButton>
             </div>
           </div>
-        </div>
+        </form>
       )}
     </>
   );

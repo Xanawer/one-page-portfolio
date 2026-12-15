@@ -1,33 +1,29 @@
-import { cva, type VariantProps } from "class-variance-authority";
-
 import type * as React from "react";
+import { cn } from "@simple/app/_utils/logic";
 
-import { cn } from "@/lib/utils";
+const BASE_CLASSES =
+  "inline-flex max-w-full items-center wrap-break-word rounded-base px-2.5 py-0.5 text-xs font-base transition-colors";
 
-const badgeVariants = cva(
-  "inline-flex max-w-full items-center wrap-break-word rounded-base px-2.5 font-base py-0.5 text-xs transition-colors focus:outline-hidden focus:ring-2 focus:ring-black focus:ring-offset-2",
-  {
-    variants: {
-      variant: {
-        default: "border-2 border-border bg-main text-black dark:border-darkBorder",
-        neutral: "border border-white/15 bg-white/5 text-gray-300",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
+const VARIANT_CLASSES = {
+  default: "border-2 border-border bg-main text-black dark:border-darkBorder",
+  neutral: "border border-white/15 bg-white/5 text-gray-300",
+} as const;
 
-export interface BadgeProps
-  extends
-    React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+export type BrutalBadgeVariant = keyof typeof VARIANT_CLASSES;
 
-function BrutalBadge({ className, variant, ...props }: BadgeProps) {
-  return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
-  );
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  variant?: BrutalBadgeVariant;
 }
 
-export { BrutalBadge, badgeVariants };
+export function BrutalBadge({
+  className,
+  variant = "default",
+  ...props
+}: BadgeProps) {
+  return (
+    <span
+      className={cn(BASE_CLASSES, VARIANT_CLASSES[variant], className)}
+      {...props}
+    />
+  );
+}
