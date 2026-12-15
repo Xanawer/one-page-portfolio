@@ -46,7 +46,7 @@
   }
 
   body {
-    @apply min-w-0 overflow-x-hidden;
+    @apply min-w-0 overflow-x-clip;
   }
 
   button:not(:disabled),
@@ -125,9 +125,12 @@
   }
 
   .scroll-progress-bar {
-    transform: none;
-    animation: scroll-progress-fill linear both;
-    animation-timeline: scroll(root block);
+    transform: scaleX(0);
+    animation-name: scroll-progress-fill;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
   }
 }
 
@@ -268,7 +271,7 @@
     scroll-behavior: auto;
   }
 
-  *,
+  *:not(.scroll-progress-bar),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
