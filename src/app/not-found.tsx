@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrutalButton } from "@simple/app/_components/common/BrutalButton";
+import { buttonVariants } from "@simple/app/_components/common/BrutalButton";
 
 export default function NotFound() {
   return (
@@ -18,8 +18,8 @@ export default function NotFound() {
       <p className="max-w-md text-sm text-white/60">
         The link may be broken or the page may have moved.
       </p>
-      <Link href="/">
-        <BrutalButton className="font-mono">Back home</BrutalButton>
+      <Link href="/" className={buttonVariants({ className: "font-mono" })}>
+        Back home
       </Link>
     </main>
   );

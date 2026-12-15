@@ -1,9 +1,4 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "../common/BrutalAccordion";
+import { ChevronDown } from "lucide-react";
 import { SKILLS, type SkillEntry } from "../content/content";
 
 function SkillAccordion({
@@ -12,24 +7,26 @@ function SkillAccordion({
   index,
 }: SkillEntry & { index: number }) {
   return (
-    <Accordion className="w-full" type="single" collapsible>
-      <AccordionItem className="w-full max-w-full" value="item-1">
-        <AccordionTrigger className="gap-3 text-left text-black">
-          <span className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="shrink-0 font-mono text-[0.65rem] font-normal text-black/80 tabular-nums"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="truncate">{title}</span>
+    <details className="skill-accordion group w-full rounded-base border-2 border-border shadow-light dark:border-darkBorder dark:shadow-dark">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-base bg-main p-4 text-left font-bold text-black transition-colors group-open:rounded-b-none group-open:border-b-2 group-open:border-border [&::-webkit-details-marker]:hidden">
+        <span className="flex min-w-0 items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="shrink-0 font-mono text-[0.65rem] font-normal text-black/80 tabular-nums"
+          >
+            {String(index + 1).padStart(2, "0")}
           </span>
-        </AccordionTrigger>
-        <AccordionContent className="text-pretty text-black">
-          {content}
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+          <span className="truncate">{title}</span>
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+        />
+      </summary>
+      <div className="skill-accordion-content rounded-b-base bg-white p-4 text-sm font-base text-pretty text-black">
+        {content}
+      </div>
+    </details>
   );
 }
 

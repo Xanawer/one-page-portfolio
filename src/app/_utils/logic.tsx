@@ -1,30 +1,21 @@
-import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+export function cn(
+  ...inputs: Array<string | false | null | undefined>
+): string {
+  return inputs.filter(Boolean).join(" ");
 }
 
-export function prettyDate(date: string | Date) {
-  return typeof date === "string"
-    ? new Date(date).toLocaleDateString("en-us", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }) +
-        " " +
-        new Date(date).toLocaleTimeString("en-us", {
-          hour: "2-digit",
-          minute: "2-digit",
-        })
-    : date.toLocaleDateString("en-us", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }) +
-        " " +
-        date.toLocaleTimeString("en-us", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
+const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+export function prettyDate(date: string | Date): string {
+  const value = typeof date === "string" ? new Date(date) : date;
+  return `${dateFormatter.format(value)} ${timeFormatter.format(value)}`;
 }

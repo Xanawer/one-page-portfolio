@@ -1,5 +1,4 @@
 @import "tailwindcss" source("../");
-@import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -32,6 +31,7 @@
     @apply bg-shell;
     scroll-behavior: smooth;
     scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    color-scheme: dark;
   }
 
   @variant sidebar {
@@ -45,7 +45,8 @@
   }
 
   button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  [role="button"]:not(:disabled),
+  summary {
     cursor: pointer;
   }
 
@@ -65,14 +66,64 @@
   display: none;
 }
 
+.skip-link {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  z-index: 200;
+  border: 2px solid #000;
+  border-radius: var(--radius-base);
+  background-color: #67e8f9;
+  color: #0e0b1e;
+  padding: 0.5rem 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-light);
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
+}
+
+/* Load the custom cursor only on pointer devices when the user actually hovers. */
+@media (hover: hover) {
+  .maple-cursor:hover {
+    cursor: url("/mushroom_small.png"), auto;
+  }
+}
+
 .noise-overlay {
   position: fixed;
   inset: 0;
   z-index: 3;
   pointer-events: none;
+  contain: strict;
   opacity: 0.05;
-  background-image: url("/noise.png");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
+}
+
+/* Compositor-driven scroll progress bar with JS fallback for browsers without scroll(). */
+.scroll-progress-bar {
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress-bar {
+    transform: none;
+    animation: scroll-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 .flip-link [data-letter] {
@@ -118,27 +169,71 @@
   .portfolio-sidebar {
     animation: sidebar-enter 500ms cubic-bezier(0.33, 1, 0.68, 1);
   }
+
+  .chat-panel-enter {
+    animation: panel-fade-in 180ms ease-out;
+  }
+
+  .gallery-dialog[open] {
+    animation: dialog-pop-in 180ms ease-out;
+  }
+
+  .chat-bubble-admin {
+    animation: bubble-in-right 220ms ease-out both;
+  }
+
+  .chat-bubble-user {
+    animation: bubble-in-left 220ms ease-out both;
+  }
 }
 
 @keyframes content-enter {
   from {
     opacity: 0.3;
-    transform: translateY(120px);
+    transform: translate3d(0, 120px, 0);
   }
 }
 
 @keyframes sidebar-enter {
   from {
-    transform: translateX(-100%);
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes panel-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes dialog-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes bubble-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+}
+
+@keyframes bubble-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
   }
 }
 
 @keyframes ascii-waterfall-fall {
   from {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateY(50%);
+    transform: translate3d(0, 50%, 0);
   }
 }
 
@@ -155,7 +250,12 @@
   animation-name: ascii-waterfall-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-waterfall-active="true"] .ascii-waterfall-column {
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -222,6 +322,10 @@
   opacity: 0.32;
 }
 
+.portfolio-section {
+  contain: layout style;
+}
+
 .portfolio-section + .portfolio-section {
   border-top: 1px solid rgb(255 255 255 / 20%);
 }
@@ -262,5 +366,57 @@
     max-width: 64ch;
     font-size: 0.8125rem;
     line-height: 1.45;
+  }
+}
+
+/* Clean resume-ready print output for recruiters saving to PDF. */
+@media print {
+  .ascii-backdrop,
+  .ascii-pause-btn,
+  .noise-overlay,
+  .scroll-progress-bar,
+  .portfolio-sidebar,
+  .mobile-bottom-bar,
+  .skip-link,
+  .chat-launcher {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .portfolio-content {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .portfolio-content * {
+    color: #111 !important;
+    border-color: #bbb !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .hero-layout,
+  .portfolio-section:last-child {
+    min-height: auto !important;
+    padding-block: 1rem !important;
+  }
+
+  .hero-copy::before {
+    display: none !important;
+  }
+
+  .experience-card,
+  .project-card,
+  .skill-accordion {
+    break-inside: avoid;
+  }
+
+  .skill-accordion-content {
+    display: block !important;
   }
 }

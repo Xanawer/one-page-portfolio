@@ -1,5 +1,5 @@
 import ChipTabs from "../common/BottomBarChips";
-import type { SectionNavigation } from "../sections/sections";
+import type { SectionNavigation } from "../sections/section-meta";
 
 export default function BottomBar(props: SectionNavigation) {
   return (

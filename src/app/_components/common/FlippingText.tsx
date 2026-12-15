@@ -1,11 +1,12 @@
 type Props = {
+  id?: string;
   text: string;
   href: string;
 };
 
-export default function FlipLink({ text, href }: Props) {
+export default function FlipLink({ id, text, href }: Props) {
   return (
-    <h2 className="w-fit max-w-full">
+    <h2 id={id} className="w-fit max-w-full">
       <a
         href={href}
         aria-label={text}

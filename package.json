@@ -19,23 +19,16 @@
   "dependencies": {
     "@clerk/nextjs": "^7.15.0",
     "@neondatabase/serverless": "^1.2.2",
-    "@radix-ui/react-accordion": "^1.3.4",
-    "@radix-ui/react-dialog": "^1.3.4",
-    "@radix-ui/react-slot": "^1.5.3",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "asciility": "file:vendor/asciility-0.1.0-alpha.1.tgz",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
-    "framer-motion": "^15.0.2",
     "lucide-react": "^1.91.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
-    "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -53,7 +46,6 @@
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
-    "tw-animate-css": "^1.4.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
@@ -69,5 +61,12 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "$esbuild"
     }
-  }
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions",
+    "not dead"
+  ]
 }

@@ -1,4 +1,3 @@
-"use client";
 import { MapPin, Sparkles, Terminal } from "lucide-react";
 
 const FACTS = [
@@ -12,12 +11,7 @@ export default function Summary() {
     <div className="mt-2 grid gap-8 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start">
       <p className="max-w-prose text-sm leading-relaxed text-pretty text-gray-200 sm:text-base sm:leading-relaxed">
         My first program was a Lua bot for{" "}
-        <span
-          className="pointer-events-auto rounded-xs bg-fuchsia-500/20 px-1 text-fuchsia-200"
-          style={{
-            cursor: "url('/mushroom_small.png'), auto",
-          }}
-        >
+        <span className="maple-cursor pointer-events-auto rounded-xs bg-fuchsia-500/20 px-1 text-fuchsia-200">
           MapleStory
         </span>
         . Now I write JavaScript and TypeScript for the browser and Python for
@@ -30,7 +24,7 @@ export default function Summary() {
             key={label}
             className="flex items-center gap-3 rounded-base border border-white/25 bg-white/[0.03] px-3 py-2"
           >
-            <Icon size={14} className="shrink-0 text-cyan-300" aria-hidden />
+            <Icon size={14} className="shrink-0 text-cyan-300" aria-hidden="true" />
             <dt className="tracking-widest text-gray-400 uppercase">{label}</dt>
             <dd className="ml-auto text-right text-white">{value}</dd>
           </div>

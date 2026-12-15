@@ -1,7 +1,19 @@
 import { ArrowUpRight } from "lucide-react";
+import type { Poster } from "asciility";
+import { torus } from "asciility/presets";
 import AsciilityPreview from "./AsciilityPreview";
 import { BrutalBadge } from "../common/BrutalBadge";
 import { PROJECTS, type ProjectEntry } from "../content/content";
+
+// Compute the initial torus poster once on the server so hydration does zero 3D math.
+const torusPoster: Poster = (() => {
+  const shape = torus({ columns: 64, fps: 18 });
+  return {
+    width: shape.width,
+    height: shape.height,
+    text: shape.render((shape.durationMs * 0.6) % shape.durationMs),
+  };
+})();
 
 function Project({ project }: { project: ProjectEntry }) {
   const featured = project.preview === "asciility";
@@ -9,7 +21,7 @@ function Project({ project }: { project: ProjectEntry }) {
   return (
     <article
       id={project.preview}
-      className={`rounded-base border-2 p-4 sm:p-5 ${
+      className={`project-card rounded-base border-2 p-4 sm:p-5 ${
         featured
           ? "grid gap-3 border-cyan-300/80 bg-cyan-300/[0.04] shadow-[4px_4px_0_#67e8f9] min-[360px]:gap-4 lg:grid-cols-[minmax(0,1fr)_35%] lg:grid-rows-[auto_1fr] lg:gap-x-6"
           : "border-white/35 bg-white/[0.03]"
@@ -21,7 +33,7 @@ function Project({ project }: { project: ProjectEntry }) {
         </h3>
         <span className="shrink-0 text-xs text-gray-400">{project.period}</span>
       </header>
-      {featured && <AsciilityPreview />}
+      {featured && <AsciilityPreview poster={torusPoster} />}
       <div className={featured ? undefined : "mt-3"}>
         <p className="max-w-[78ch] text-sm leading-relaxed text-pretty text-gray-200">
           {project.description}

@@ -1,7 +1,6 @@
 import type React from "react";
-import { prettyDate } from "@simple/app/_utils/logic";
-import { motion } from "framer-motion";
 import { memo } from "react";
+import { prettyDate } from "@simple/app/_utils/logic";
 
 interface ChatBubbleProps {
   message: string;
@@ -32,15 +31,8 @@ const ChatBubble: React.FC<ChatBubbleProps> = ({
   const date = prettyDate(createdAt);
 
   return (
-    <motion.div
-      key={`chatbubble-${typeof createdAt === "string" ? createdAt : createdAt.toString()}`}
-      initial={{ translateX: isAdmin ? 500 : -500 }}
-      animate={{
-        translateX: 0,
-        transition: { delay: 0.25 },
-        animationTimingFunction: "ease-in-out",
-      }}
-      className={`chat-bubble flex w-full overflow-visible ${isAdmin ? "justify-end" : "justify-start"} p-2`}
+    <div
+      className={`chat-bubble flex w-full overflow-visible ${isAdmin ? "chat-bubble-admin justify-end" : "chat-bubble-user justify-start"} p-2`}
     >
       <div
         className={`grid ${isAdmin ? "justify-items-end" : "justify-items-start"}`}
@@ -52,7 +44,7 @@ const ChatBubble: React.FC<ChatBubbleProps> = ({
           {sender} {date}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

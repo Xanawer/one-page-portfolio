@@ -30,23 +30,18 @@
     "incremental": true,
     /* Path Aliases */
     "paths": {
-      "@/*": [
-        "./@/*"
-      ],
       "@simple/*": [
         "./src/*"
       ]
     }
   },
   "include": [
-    ".eslintrc.cjs",
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     "**/*.cjs",
     "**/*.js",
     ".next/types/**/*.ts",
-    "src/app/_components/3d/Model.jsx",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
