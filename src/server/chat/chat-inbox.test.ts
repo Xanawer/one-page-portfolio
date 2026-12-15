@@ -123,3 +123,36 @@ describe("send", () => {
     }
   });
 });
+
+describe("admin replyingTo validation & grouping", () => {
+  it("rejects empty or whitespace replyingTo from admins", async () => {
+    const inbox = setup();
+    expect(await inbox.send(owner, "hello", "   ")).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+  });
+
+  it("preserves newest-first message order across interleaved conversations", async () => {
+    const inbox = setup();
+    await inbox.send(alice, "alice 1");
+    await inbox.send(bob, "bob 1");
+    await inbox.send(alice, "alice 2");
+    await inbox.send(owner, "reply to bob", "user_bob");
+
+    const result = await inbox.list(owner);
+    expect(result.ok).toBe(true);
+    if (!result.ok || result.view.kind !== "grouped") return;
+
+    const byUser = Object.fromEntries(
+      result.view.conversations.map((c) => [
+        c.userId,
+        c.chats.map((m) => m.message),
+      ]),
+    );
+    expect(byUser).toEqual({
+      user_bob: ["reply to bob", "bob 1"],
+      user_alice: ["alice 2", "alice 1"],
+    });
+  });
+});
