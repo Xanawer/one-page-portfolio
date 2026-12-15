@@ -1,26 +1,17 @@
-// Example model schema from the Drizzle docs
-// https://orm.drizzle.team/docs/sql-schema-declaration
-
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   index,
   pgTableCreator,
   timestamp,
   varchar,
-  boolean,
 } from "drizzle-orm/pg-core";
 
-/**
- * This is an example of how to use the multi-project schema feature of Drizzle ORM. Use the same
- * database instance for multiple projects.
- *
- * @see https://orm.drizzle.team/docs/goodies#multi-project-schema
- */
 export const createTable = pgTableCreator(
   (name) => `one-page-portfolio_${name}`,
 );
 
-// You are chatting with me, the developer, so it is a many - one relationship.
+// Visitors chat with the site owner (many-to-one by userId).
 export const chats = createTable(
   "chat",
   {
@@ -35,7 +26,8 @@ export const chats = createTable(
       .notNull(),
     updatedAt: timestamp("updatedAt", { withTimezone: true }),
   },
-  (example) => ({
-    userIdIndex: index("chat_user_id_idx").on(example.userId),
-  }),
+  (table) => [
+    index("chat_user_id_idx").on(table.userId),
+    index("chat_user_id_created_at_idx").on(table.userId, table.createdAt),
+  ],
 );

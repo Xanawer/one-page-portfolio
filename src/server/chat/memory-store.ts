@@ -1,4 +1,5 @@
-import type { ChatMessage, ChatStore, Conversation } from "./types";
+import { groupChatsByUser } from "./group";
+import type { ChatMessage, ChatStore } from "./types";
 
 export function createMemoryStore(): ChatStore {
   let nextId = 1;
@@ -27,21 +28,10 @@ export function createMemoryStore(): ChatStore {
     },
 
     async listAllGrouped() {
-      const conversations: Conversation[] = [];
-      for (const row of rows) {
-        let conversation = conversations.find((c) => c.userId === row.userId);
-        if (!conversation) {
-          conversation = { userId: row.userId, chats: [] };
-          conversations.push(conversation);
-        }
-        conversation.chats.push(row);
-      }
-      for (const conversation of conversations) {
-        conversation.chats.sort(
-          (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
-        );
-      }
-      return conversations;
+      const newestFirst = [...rows].sort(
+        (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
+      );
+      return groupChatsByUser(newestFirst);
     },
 
     async countRecent(userId, since) {
