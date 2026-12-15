@@ -16,7 +16,10 @@ function SkillAccordion({
       <AccordionItem className="w-full max-w-full" value="item-1">
         <AccordionTrigger className="gap-3 text-left text-black">
           <span className="flex min-w-0 items-center gap-3">
-            <span className="shrink-0 font-mono text-[0.65rem] font-normal tabular-nums text-black/60">
+            <span
+              aria-hidden="true"
+              className="shrink-0 font-mono text-[0.65rem] font-normal text-black/80 tabular-nums"
+            >
               {String(index + 1).padStart(2, "0")}
             </span>
             <span className="truncate">{title}</span>

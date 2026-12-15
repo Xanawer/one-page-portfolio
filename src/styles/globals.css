@@ -3,6 +3,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Landscape phones need the same bottom navigation as portrait phones. */
+@custom-variant sidebar (@media (min-width: 48rem) and (min-height: 36rem));
+
 @theme {
   --font-sans:
     ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
@@ -28,6 +31,13 @@
   html {
     @apply bg-shell;
     scroll-behavior: smooth;
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  @variant sidebar {
+    html {
+      scroll-padding-bottom: 0;
+    }
   }
 
   body {
@@ -65,7 +75,7 @@
   background-repeat: repeat;
 }
 
-.flip-link span {
+.flip-link [data-letter] {
   position: relative;
   display: inline-block;
   transform: translateY(1px);
@@ -73,19 +83,29 @@
 
 /* The second line travels with the first, without a second React tree. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .flip-link span {
+  .flip-link [data-letter] {
     transition: transform 250ms ease-in-out;
   }
 
-  .flip-link span::after {
+  .flip-link [data-letter]::after {
     content: attr(data-letter);
     position: absolute;
     left: 0;
     top: 100%;
   }
 
-  .flip-link:hover span {
+  .flip-link:hover [data-letter] {
     transform: translateY(-100%);
+  }
+}
+
+/* Leave room for every navigation link above the desktop chat launcher. */
+@media (max-height: 740px) {
+  .portfolio-sidebar .sidebar-bio {
+    display: none;
+  }
+  .portfolio-sidebar .sidebar-label {
+    margin-top: 0.5rem;
   }
 }
 
@@ -150,5 +170,97 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.hero-layout {
+  min-height: 100svh;
+  align-items: center;
+  padding-block: 3rem;
+}
+
+.hero-wordmark {
+  max-width: min(95.5%, 39.75rem);
+}
+
+/* Keep the portrait visible around the lettering, even on bright frames. */
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -35% -20%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 68% 50%,
+    #0e0b1ef0 8%,
+    #0e0b1ea8 38%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+@media (width < 48rem), (height < 36rem) {
+  .hero-layout {
+    min-height: calc(100svh - 4rem - env(safe-area-inset-bottom));
+    padding-block: clamp(3rem, 27svh, 17rem) 2rem;
+  }
+
+  .hero-copy::before {
+    background: radial-gradient(
+      ellipse at 55% 52%,
+      #0e0b1ef5 14%,
+      #0e0b1eae 50%,
+      transparent 73%
+    );
+  }
+}
+
+[data-waterfall-variant] {
+  transition: opacity 450ms;
+}
+
+[data-waterfall-variant]:not([data-waterfall-variant="ascii"]) {
+  opacity: 0.32;
+}
+
+.portfolio-section + .portfolio-section {
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+/* Allow the last section to reach the active navigation marker. */
+.portfolio-section:last-child {
+  min-height: 80svh;
+  display: grid;
+  align-content: center;
+}
+
+/* Keep the section title in view when there's room above the demo. */
+#asciility {
+  scroll-margin-top: 1rem;
+}
+
+@media (min-height: 46rem) {
+  #asciility {
+    scroll-margin-top: 9rem;
+  }
+}
+
+/* A landscape phone still needs space for the bottom navigation. */
+@media (height < 36rem) and (orientation: landscape) {
+  .hero-layout {
+    padding-block: 3.5rem 0.75rem;
+  }
+
+  .hero-copy > :not(:first-child) {
+    margin-top: 0.5rem;
+  }
+
+  .hero-wordmark {
+    max-width: min(95.5%, 39.75rem, 119svh);
+  }
+
+  .hero-copy p:last-of-type {
+    max-width: 64ch;
+    font-size: 0.8125rem;
+    line-height: 1.45;
   }
 }

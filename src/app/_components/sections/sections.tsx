@@ -8,7 +8,6 @@ import {
   type ComponentType,
   type RefObject,
 } from "react";
-import { motion } from "framer-motion";
 import FlipLink from "../common/FlippingText";
 import { AsciiHero } from "../ascii-art/AsciiLanding";
 import Summary from "../summary/Summary";
@@ -77,11 +76,10 @@ export type SectionId = Section["id"];
 
 const HERO_FRAME_CLASS = "grid scroll-mt-6 md:scroll-mt-10";
 const CONTENT_FRAME_CLASS =
-  "portfolio-section w-full scroll-mt-6 py-16 sm:py-20 md:flex md:min-h-dvh md:scroll-mt-0 md:flex-col md:justify-center lg:py-28";
-const CONTENT_PANEL_CLASS =
-  "portfolio-panel min-w-0 border-b-2 border-gray-200/70 py-8 sm:py-10";
-const IN_VIEW_MARGIN = "-35% 0px -55% 0px";
-const VIEWPORT_ANCHOR = 0.4;
+  "portfolio-section min-w-0 scroll-mt-4 sm:scroll-mt-6";
+// Track the upper quarter so two short sections can share a viewport.
+const IN_VIEW_MARGIN = "-20% 0px -70% 0px";
+const VIEWPORT_ANCHOR = 0.25;
 
 type SectionRefs = Record<SectionId, RefObject<HTMLDivElement | null>>;
 
@@ -257,7 +255,7 @@ function SectionEyebrow({ index, id }: { index: number; id: SectionId }) {
   return (
     <p
       aria-hidden="true"
-      className="mb-4 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-cyan-300/80"
+      className="mb-4 flex items-center gap-3 font-mono text-[0.65rem] tracking-[0.3em] text-cyan-300/80 uppercase"
     >
       <span>{String(index).padStart(2, "0")}</span>
       <span className="h-px w-8 bg-cyan-300/50" />
@@ -287,26 +285,21 @@ function SectionFrame({
 
   return (
     <div id={section.id} ref={sectionRef} className={CONTENT_FRAME_CLASS}>
-      <motion.div
-        initial={{ y: 200, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        // The project timeline can be taller than six phone screens.
-        viewport={{ amount: section.id === "projects" ? "some" : 0.15, once: true }}
-        className={CONTENT_PANEL_CLASS}
-      >
+      <div className="portfolio-panel min-w-0 py-10 sm:py-14">
         <SectionEyebrow index={index} id={section.id} />
-        <FlipLink
-          text={section.title}
-          href={section.id === "contact" ? "#contact" : "#"}
-        />
-        <br />
-        <Renderer />
-      </motion.div>
+        <FlipLink text={section.title} href={`#${section.id}`} />
+        <div className="mt-6">
+          <Renderer />
+        </div>
+      </div>
     </div>
   );
 }
 
-export const SectionStack = memo(function SectionStack({ sections, sectionRefs }: SectionStackProps) {
+export const SectionStack = memo(function SectionStack({
+  sections,
+  sectionRefs,
+}: SectionStackProps) {
   return (
     <>
       {sections.map((section, index) => (

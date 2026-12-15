@@ -35,8 +35,8 @@ export default function AsciilityPreview() {
   }, []);
 
   return (
-    <div className="relative mt-4 min-h-44 overflow-hidden rounded-base border border-cyan-200/25 bg-[#0a1019] bg-[radial-gradient(#193342_0.75px,transparent_1px)] bg-size-[14px_14px] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-0">
-      <div className="absolute inset-0 touch-pan-y select-none">
+    <div className="relative min-h-[clamp(9rem,50svh,11rem)] overflow-hidden rounded-base border border-cyan-200/25 bg-[#0a1019] bg-[radial-gradient(#193342_0.75px,transparent_1px)] bg-size-[14px_14px] min-[360px]:min-h-[clamp(9rem,50svh,12rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div className="absolute inset-x-0 top-0 bottom-11 touch-pan-y select-none">
         <Ascii
           ref={player}
           src={ring}
@@ -46,11 +46,14 @@ export default function AsciilityPreview() {
           color="#86efe6"
         />
       </div>
+      <span className="pointer-events-none absolute bottom-4 left-3 text-xs text-cyan-100 [@media(scripting:none)]:hidden">
+        {playing ? "Drag to scatter" : "Play to interact"}
+      </span>
       <button
         type="button"
         aria-label={playing ? "Pause ASCII preview" : "Play ASCII preview"}
         onClick={() => setPlayback(!playing)}
-        className="absolute right-1.5 bottom-1.5 grid size-8 place-items-center rounded-base border border-cyan-200/30 bg-shell/90 text-cyan-200 hover:border-cyan-200"
+        className="absolute right-1 bottom-1 grid size-10 place-items-center rounded-base border border-cyan-200/30 bg-shell/90 text-cyan-200 hover:border-cyan-200 [@media(scripting:none)]:hidden"
       >
         {playing ? <Pause size={14} /> : <Play size={14} />}
       </button>

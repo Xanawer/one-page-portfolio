@@ -5,12 +5,12 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex max-w-full items-center wrap-break-word rounded-base border-2 text-black border-border dark:border-darkBorder px-2.5 font-base py-0.5 text-xs transition-colors focus:outline-hidden focus:ring-2 focus:ring-black focus:ring-offset-2",
+  "inline-flex max-w-full items-center wrap-break-word rounded-base px-2.5 font-base py-0.5 text-xs transition-colors focus:outline-hidden focus:ring-2 focus:ring-black focus:ring-offset-2",
   {
     variants: {
       variant: {
-        default: "bg-main",
-        neutral: "bg-white dark:bg-darkBg dark:text-darkText",
+        default: "border-2 border-border bg-main text-black dark:border-darkBorder",
+        neutral: "border border-white/15 bg-white/5 text-gray-300",
       },
     },
     defaultVariants: {
@@ -20,7 +20,8 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {}
 
 function BrutalBadge({ className, variant, ...props }: BadgeProps) {
