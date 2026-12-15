@@ -95,6 +95,14 @@ const config = {
         headers: [{ key: "Cache-Control", value: LONG_CACHE }],
       },
       {
+        source: "/offload",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/offload/privacy",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
         source: "/offload/geist.woff2",
         headers: [{ key: "Cache-Control", value: IMMUTABLE_CACHE }],
       },

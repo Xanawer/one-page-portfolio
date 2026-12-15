@@ -1,4 +1,9 @@
 @import "tailwindcss" source("../");
+@source not "../server";
+@source not "../app/api";
+@source not "../app/_components/content";
+@source not "../app/_components/ascii-art/wordmark.ts";
+@source not "../**/*.test.ts";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
