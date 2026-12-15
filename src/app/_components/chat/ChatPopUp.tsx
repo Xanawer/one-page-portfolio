@@ -101,7 +101,7 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
               }}
             />
           ) : (
-            <h2 className="font-heading text-text">Chat with Me:</h2>
+            <span className="font-heading text-text">Chat with me</span>
           )}
         </div>
         <BrutalButton variant="neutral" size="sm" onClick={onClose}>
@@ -144,45 +144,45 @@ function ChatPanel({ onClose, isSignedIn }: Props & { isSignedIn: boolean }) {
           </div>
         )}
       </div>
-      <div className="flex shrink-0 flex-row items-center justify-between border-t-2 border-border bg-white px-3 py-3 dark:border-darkBorder dark:bg-darkBg">
-        <div className="flex w-full flex-col">
-          {error !== "" && (
-            <p className="pb-1 font-mono text-xs text-red-500">{error}</p>
-          )}
-          <div className="flex min-w-0 flex-row items-center">
-            <input
-              placeholder={isSignedIn ? "Chat..." : "Sign in to chat..."}
-              title="Chat box."
-              type="text"
-              disabled={!isSignedIn}
-              className="w-full flex-1 rounded-base border-2 border-border bg-white px-2 py-1 font-mono font-base text-text placeholder:text-black/50 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:border-darkBorder dark:bg-darkBg dark:text-darkText dark:placeholder:text-darkText/50"
-              value={chatText}
-              onChange={(e) => {
-                setChatText(e.target.value);
-              }}
-              onKeyUp={(e) => {
-                if (e.key === "Enter" && chatText.trim() !== "") {
+      {isSignedIn && (
+        <div className="flex shrink-0 flex-row items-center justify-between border-t-2 border-border bg-white px-3 py-3 dark:border-darkBorder dark:bg-darkBg">
+          <div className="flex w-full flex-col">
+            {error !== "" && (
+              <p className="pb-1 font-mono text-xs text-red-500">{error}</p>
+            )}
+            <div className="flex min-w-0 flex-row items-center">
+              <input
+                placeholder="Write a message"
+                aria-label="Message"
+                type="text"
+                className="w-full flex-1 rounded-base border-2 border-border bg-white px-2 py-1 font-mono font-base text-text placeholder:text-black/50 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:border-darkBorder dark:bg-darkBg dark:text-darkText dark:placeholder:text-darkText/50"
+                value={chatText}
+                onChange={(e) => {
+                  setChatText(e.target.value);
+                }}
+                onKeyUp={(e) => {
+                  if (e.key === "Enter" && chatText.trim() !== "") {
+                    void sendChat(chatText);
+                    setChatText("");
+                  }
+                }}
+              ></input>
+              <BrutalButton
+                className="ml-2 shrink-0 font-mono sm:ml-3"
+                size="sm"
+                title="Send Chat"
+                onClick={() => {
+                  if (chatText.trim() === "") return;
                   void sendChat(chatText);
                   setChatText("");
-                }
-              }}
-            ></input>
-            <BrutalButton
-              className="ml-2 shrink-0 font-mono sm:ml-3"
-              size="sm"
-              title="Send Chat"
-              disabled={!isSignedIn}
-              onClick={() => {
-                if (chatText.trim() === "") return;
-                void sendChat(chatText);
-                setChatText("");
-              }}
-            >
-              Send
-            </BrutalButton>
+                }}
+              >
+                Send
+              </BrutalButton>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

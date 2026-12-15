@@ -8,7 +8,6 @@ import { SectionStack, useSections } from "./_components/sections/sections";
 import ChatButton from "./_components/chat/ChatButton";
 import ScrollProgress from "./_components/common/ScrollProgress";
 import { AsciiBackground } from "./_components/ascii-art/AsciiLanding";
-import { AsciiWaterfall } from "./_components/ascii-art/AsciiWaterfall";
 
 export default function Portfolio({ poster }: { poster: Poster }) {
   const { sections, activeId, sectionRefs, scrollTo, isInView } = useSections();
@@ -18,19 +17,23 @@ export default function Portfolio({ poster }: { poster: Poster }) {
   return (
     <MotionConfig reducedMotion="user">
       <main className="relative min-h-dvh overflow-x-clip bg-shell text-white">
-        <AsciiBackground active={asciiActive} poster={poster}>
-          <AsciiWaterfall active variant={activeId ?? "ascii"} />
-        </AsciiBackground>
+        <AsciiBackground
+          active={asciiActive}
+          poster={poster}
+          variant={activeId ?? "ascii"}
+        />
         <ScrollProgress />
         <Sidebar {...navigation} />
-        <BottomBar {...navigation} />
-        <div className="portfolio-content relative z-10 mx-auto max-w-5xl min-w-0 px-4 pb-32 font-mono text-white sm:px-6 md:ml-72 md:pr-8 md:pb-12 lg:ml-80 lg:px-10 xl:mr-auto">
+        <div className="portfolio-content relative z-10 mx-auto max-w-5xl min-w-0 px-4 pb-32 font-mono text-white sm:px-6 lg:px-10 xl:mr-auto sidebar:ml-72 sidebar:pr-8 sidebar:pb-12 sidebar:lg:ml-80">
           <SectionStack sections={sections} sectionRefs={sectionRefs} />
         </div>
         <div className="noise-overlay" />
-        <Suspense fallback={null}>
-          <ChatButton />
-        </Suspense>
+        <div className="fixed inset-x-0 bottom-0 z-[100] flex h-[calc(4rem+env(safe-area-inset-bottom))] items-center gap-1 border-t-2 border-black bg-slate-200 px-1 pb-[env(safe-area-inset-bottom)] text-text sidebar:contents">
+          <BottomBar {...navigation} />
+          <Suspense fallback={<div className="w-11 sidebar:hidden" />}>
+            <ChatButton />
+          </Suspense>
+        </div>
       </main>
     </MotionConfig>
   );

@@ -131,21 +131,21 @@ test("desktop sidebar navigation settles on the latest selection", async ({
     .toBeLessThan(80);
 });
 
-test("desktop sections fill the viewport and keep outgoing panels stable", async ({
+test("desktop shows About and Experience together and keeps outgoing panels stable", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.waitForTimeout(1_000);
 
-  const sectionHeights = await page
-    .locator(".portfolio-section")
-    .evaluateAll((sections) =>
-      sections.map((section) => section.getBoundingClientRect().height),
-    );
-  for (const height of sectionHeights) {
-    expect(height).toBeGreaterThanOrEqual(900);
-  }
+  await page.getByRole("link", { name: "About.", exact: true }).click();
+  await expect(page.locator("#experience article")).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(page.locator("#about h2")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("aside [aria-current]")).toHaveAccessibleName(
+    "About.",
+  );
 
   await page.getByRole("link", { name: "Projects.", exact: true }).click();
   await expect
@@ -236,9 +236,9 @@ test("animated section headings only react over their visible text", async ({
   await page.waitForTimeout(1_000);
 
   const widths = await page
-    .locator('#projects a[href="#"]')
+    .locator('#projects a[href="#projects"]')
     .evaluate((link) => {
-      const letters = Array.from(link.querySelectorAll("div:first-child span"));
+      const letters = Array.from(link.querySelectorAll("[data-letter]"));
       const first = letters[0]?.getBoundingClientRect();
       const last = letters.at(-1)?.getBoundingClientRect();
 
@@ -306,7 +306,7 @@ test("mobile chat remains inside the available viewport", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   await page.waitForTimeout(1_000);
-  await page.locator("pre", { hasText: "Chat with me!" }).click();
+  await page.getByRole("button", { name: "Chat with me!" }).click();
 
   const closeButton = page.getByRole("button", { name: "Close", exact: true });
   await expect(closeButton).toBeVisible();

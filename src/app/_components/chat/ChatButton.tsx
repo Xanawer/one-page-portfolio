@@ -1,8 +1,10 @@
 "use client";
 
+import * as Dialog from "@radix-ui/react-dialog";
+import { motion } from "framer-motion";
+import { MessageCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrutalButton } from "../common/BrutalButton";
 
 const ChatPopUp = lazy(() => import("./ChatPopUp"));
@@ -12,10 +14,13 @@ export default function ChatButton() {
   const [opened, setOpened] = useState(false);
   const isChatOpen = opened || returnedFromSignIn;
   const [isCompact, setIsCompact] = useState(true);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isChatOpen) return;
-    const query = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+    const query = window.matchMedia(
+      "(width < 48rem), (height < 36rem), (pointer: coarse)",
+    );
     const update = () => setIsCompact(query.matches);
     update();
     query.addEventListener("change", update);
@@ -32,24 +37,45 @@ export default function ChatButton() {
   }
 
   return (
-    <AnimatePresence>
-      {isChatOpen ? (
-        <motion.div
-          key={"chatbox"}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          drag={!isCompact}
-          dragConstraints={{ top: -160, right: 16, bottom: 0, left: 0 }}
-          dragElastic={0.1}
-          className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 z-[999] max-w-full p-3 md:bottom-0 md:p-4"
+    <Dialog.Root
+      modal={false}
+      open={isChatOpen}
+      onOpenChange={(next) => (next ? setOpened(true) : close())}
+    >
+      <Dialog.Trigger
+        aria-label="Chat with me!"
+        className="flex min-h-12 w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-md border-l border-slate-300 font-sans text-[0.625rem] font-medium hover:bg-slate-300 focus-visible:outline-indigo-600 sidebar:fixed sidebar:bottom-3 sidebar:left-6 sidebar:z-[100] sidebar:w-auto sidebar:flex-row sidebar:gap-3 sidebar:border-0 sidebar:px-3 sidebar:font-mono sidebar:text-xs sidebar:text-white sidebar:hover:bg-white/10 sidebar:hover:text-cyan-200"
+      >
+        <MessageCircle size={18} aria-hidden="true" className="sidebar:hidden" />
+        <span className="sidebar:hidden">Chat</span>
+        <span
+          aria-hidden="true"
+          data-cat={` ／l、\n（ﾟ､ ｡ ７\n  l、ﾞ ~ヽ\n  じしf_, )ノ`}
+          className="hidden text-left whitespace-pre text-cyan-200 before:content-[attr(data-cat)] sidebar:block"
+        />
+        <span className="hidden sidebar:inline">Chat with me!</span>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Content
+          asChild
+          ref={panel}
+          data-testid="chat-panel"
+          aria-describedby={undefined}
+          onOpenAutoFocus={(event) => {
+            // Focus the stable panel, not a loading button that is about to disappear.
+            event.preventDefault();
+            panel.current?.focus({ preventScroll: true });
+          }}
         >
-          <div
-            data-testid="chat-panel"
-            role="dialog"
-            aria-label="Chat with me"
-            className="dark flex h-[min(28rem,calc(100dvh-6rem-env(safe-area-inset-bottom)))] min-h-[16rem] w-[calc(100vw-1.5rem)] max-w-lg flex-col justify-between overflow-hidden rounded-base border-2 border-border bg-white font-mono shadow-light transition duration-300 md:h-80 md:w-[32rem] md:resize-y dark:border-darkBorder dark:bg-darkBg dark:shadow-dark"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            drag={!isCompact}
+            dragConstraints={{ top: -80, right: 16, bottom: 0, left: 0 }}
+            dragElastic={0.1}
+            className="dark fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 z-[120] flex h-[min(28rem,calc(100dvh-5.5rem-env(safe-area-inset-bottom)))] w-[calc(100vw-1.5rem)] max-w-lg flex-col justify-between overflow-auto rounded-base border-2 border-darkBorder bg-darkBg font-mono text-darkText shadow-dark focus-visible:outline-none sidebar:bottom-4 sidebar:left-4 sidebar:h-80 sidebar:max-h-[calc(100dvh-2rem)]"
           >
+            <Dialog.Title className="sr-only">Chat with me</Dialog.Title>
             <Suspense
               fallback={
                 <div className="flex items-center justify-between bg-main p-3 text-text">
@@ -62,36 +88,9 @@ export default function ChatButton() {
             >
               <ChatPopUp onClose={close} />
             </Suspense>
-          </div>
-        </motion.div>
-      ) : (
-        <motion.div
-          key={"chatbutton"}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { delay: 0.25 } }}
-          exit={{ opacity: 0 }}
-          className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 z-[100] p-3 md:bottom-0 md:p-4"
-        >
-          <button
-            type="button"
-            aria-label="Chat with me!"
-            className="absolute bottom-0 left-0"
-            onClick={() => setOpened(true)}
-          >
-            <pre
-              aria-hidden="true"
-              className="text-left text-xs transition-all duration-100 hover:-translate-y-1 hover:cursor-pointer hover:text-gray-400"
-            >
-              {`
-⠀ ／l、
-（ﾟ､ ｡ ７
-⠀ l、ﾞ ~ヽ
-   じしf_, )ノ  Chat with me!
-               `}
-            </pre>
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </motion.div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

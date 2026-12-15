@@ -1,3 +1,5 @@
+export const EMAIL = "hello@jameslimzz.me";
+
 export type ContentLink = {
   label: string;
   href: string;
@@ -36,22 +38,28 @@ export const PROJECTS: ProjectEntry[] = [
       { label: "GitHub", href: "https://github.com/Xanawer/asciility" },
     ],
     description:
-      "I turned the ASCII player behind this site into a TypeScript library. It converts GIFs and short videos into animated text. This ring is drawn entirely in code. Drag across it to scatter the characters.",
+      "My TypeScript library turns GIFs and short videos into ASCII. I drew this ring in code.",
     tags: ["TypeScript", "React", "Web Components"],
   },
   {
     period: "Jun 2023 - Dec 2023",
-    title: "PropertyGo: iOS Property Purchase App",
+    title: "PropertyGo",
     links: [
       {
         label: "View Report",
         href: "https://drive.google.com/file/d/1jG86wExxTdeWN-foGjXxwOvvQcOXXYkj/view?usp=sharing",
       },
-      { label: "View Code", href: "https://github.com/Xanawer/PropertyGo-Fork" },
-      { label: "View Video", href: "https://www.youtube.com/watch?v=J2X5mJ3vJZ8" },
+      {
+        label: "View Code",
+        href: "https://github.com/Xanawer/PropertyGo-Fork",
+      },
+      {
+        label: "View Video",
+        href: "https://www.youtube.com/watch?v=J2X5mJ3vJZ8",
+      },
     ],
     description:
-      "PropertyGo is a mobile application designed to help users find and purchase properties. The app is built using React Native and ExpressJS. It is designed to be user-friendly and easy to navigate. Users can search for properties based on location, price, and other criteria. They can also view images and details of each property, as well as contact the seller directly through the app. PropertyGo automates the process of buying a property in Singapore, making it easier and more convenient for users.",
+      "In PropertyGo, buyers can filter homes in Singapore by price and location, browse photos and contact sellers from their iPhones.",
     tags: [
       "React Native",
       "ExpressJS",
@@ -62,42 +70,35 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     period: "Jan 2023 - Jun 2023",
-    title: "Defi Social Media",
+    title: "DeFi Social Media",
     links: [
       { label: "View Demo", href: "https://youtu.be/AROkKZ43D4E/" },
       { label: "View Code", href: "https://github.com/mayvechua/IS4302_GRP6" },
     ],
     description:
-      "Pilot project using Solidity to create a decentralised social media that allows users to post and tip posts in cryptocurrency. The project aims to create a social Media platform that is censorship-resistant and allows users to earn cryptocurrency for their contributions. Tested using Truffle, Ganache and Mocha.",
+      "Readers can tip authors in cryptocurrency on this decentralised social network. The pilot used Solidity, with tests in Truffle, Ganache and Mocha.",
     tags: ["Solidity", "Truffle", "Ganache", "Blockchain", "Mocha"],
   },
   {
     period: "Jun 2023 - Dec 2023",
-    title: "AI - Empowered Customer Service Application",
+    title: "AI Feedback for Customer Service",
     links: [
       {
         label: "View Figma",
         href: "https://www.figma.com/file/cKqFXqYfMVBcby8BlIaOgG/Untitled?type=design&node-id=0%3A1&mode=design&t=qejz46k6cfhvh6CJ-1",
       },
       {
-        label: "View HuggingFace",
+        label: "Hugging Face",
         href: "https://huggingface.co/spaces/LimKopi/Whisper-Audio-Analysis",
       },
     ],
     description:
-      "Pilot AI application for customer service representatives, designed to provide instantaneous feedback to their performance. The application is built using Gradio, Flask and Firebase. It is designed to be user-friendly and easy to navigate. Users can view their performance metrics, receive feedback on their responses, and improve their customer service skills. The application uses AI to analyse customer interactions and provide real-time feedback to the user, gamifying the process of improving customer service skills.",
-    tags: [
-      "Gradio",
-      "Flask",
-      "Firebase",
-      "AI",
-      "HuggingFace",
-      "Data Analysis",
-    ],
+      "This prototype analyses customer interactions and gives support agents immediate feedback on their replies. Agents can track their performance over time.",
+    tags: ["Gradio", "Flask", "Firebase", "AI", "HuggingFace", "Data Analysis"],
   },
   {
     period: "Jan 2023 - Jun 2023",
-    title: "Property Rental Analysis Pipeline",
+    title: "Singapore Rental Price Analysis",
     links: [
       {
         label: "View Report",
@@ -109,7 +110,7 @@ export const PROJECTS: ProjectEntry[] = [
       },
     ],
     description:
-      "Scraping data from property rental websites to create a pipeline that analyses rental prices in Singapore. The project aims to provide users with insights into rental prices in different areas of Singapore. The pipeline is built using Python, Pandas and Gradio. It scrapes data from property rental websites, cleans and analyses the data, and visualises the results in a user-friendly format. Users can view rental prices by area, property type, and other criteria, helping them make informed decisions about renting property in Singapore. They can input in their criteria and allows them to view the rental price they should be getting.",
+      "Enter a neighbourhood and property type to estimate the rent. A Python pipeline collects and cleans rental listings, then a Gradio app shows how prices compare across Singapore.",
     tags: [
       "Gradio",
       "Python",
@@ -124,12 +125,15 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     period: "Jun 2023 - Dec 2023",
-    title: "SlumberWatch - IoT-enabled Baby Monitoring Solution",
+    title: "SlumberWatch",
     links: [
-      { label: "View Code", href: "https://github.com/lxin42140/slumber-watch" },
+      {
+        label: "View Code",
+        href: "https://github.com/lxin42140/slumber-watch",
+      },
     ],
     description:
-      "IoT-enabled baby monitoring solution that uses Raspberry Pi and sensors to monitor a baby's sleep. The solution is designed to help parents monitor their baby's sleep patterns and receive alerts if there are any issues, including serious issues such as SIDS (Sudden Infant Death Syndrome). It is built using Python, Flask and SQLite. The solution collects data from sensors placed in the baby's room, analyses the data, and sends alerts to the parent's phone if there are any issues. Parents can view their baby's sleep patterns, receive alerts, and track their baby's sleep over time, helping them ensure their baby is getting the rest they need.",
+      "This IoT-enabled baby monitor uses a Raspberry Pi and room sensors. Parents can track their baby’s sleep patterns and get alerts on their phones.",
     tags: [
       "Python",
       "Flask",
@@ -147,9 +151,9 @@ export const EXPERIENCES: ExperienceEntry[] = [
   {
     period: "Jan 2024 - Present",
     title: "Generative AI Application",
-    role: "Full-Stack Software Developer, Intern.",
+    role: "Full-Stack Software Developer Intern",
     description:
-      "Designed and implemented an impactful generative AI application while working at Hutchinson Research and Innovation. Application designed and tested for use with multiple cross-functional teams from HR to Sales. Fully completed a SDLC cycle from starting to completion. Made using FastAPI (Python), React and Microsoft Azure.",
+      "At Hutchinson Research and Innovation, I designed, built and tested a generative AI app for teams including HR and Sales. I used React, Python with FastAPI and Microsoft Azure.",
     tags: ["Python", "React", "FastAPI", "Microsoft Azure", "SDLC", "AI"],
     gallery: ["hutchinson.jpg", "hutchinson2.jpg"],
   },
@@ -159,50 +163,51 @@ export const SKILLS: SkillEntry[] = [
   {
     title: "JavaScript",
     content:
-      "Javascript is a language I have a love-hate relationship with. I love it because it's so versatile and powerful, but I hate it because has horrible error-handling.",
+      "I have a love-hate relationship with JavaScript. I love its versatility. I’m less fond of how it handles errors.",
   },
   {
     title: "TypeScript",
     content:
-      "I love TypeScript for the type-safety it brings to JavaScript, and how it empowers the built in LSP to provide better results.",
+      "I like catching JavaScript errors in my editor. In Asciility, TypeScript tells you what a custom animation needs to return.",
   },
   {
     title: "React",
     content:
-      "I love React as one of the fundamental frameworks used in building a responsive website, and the extensive library of tools and extensions available for it.",
+      "I like how React lets me reuse a component. The animation behind my name and the ring in Projects use the same player.",
   },
   {
     title: "Python",
     content:
-      "Python is perhaps the most language-like of all programming languages. The way pseudocode flows into Python code is just beautiful.",
+      "Python reads a lot like my pseudocode. I’ve used it to build a FastAPI backend and process rental listings.",
   },
   {
     title: "Java",
     content:
-      "Java is the quintessential OOP language and provides a solid foundation for building enterprise-level applications.",
+      "I like Java for object-oriented programming, especially in larger applications.",
   },
   {
     title: "Pandas",
     content:
-      "I love Pandas as an extension of Python and the powerful and fast ways it allows me to manipulate data.",
+      "I used Pandas to clean rental listings and compare prices by area in Singapore.",
   },
   {
-    title: "SQL/SQL-ORMS",
+    title: "SQL & ORMs",
     content:
-      "SQL, and ORMS like Prisma, SQLAlchemy or Drizzle, allows for safe and efficient data storage and retrieval.",
+      "I use SQL to query data and tools like Prisma, SQLAlchemy and Drizzle to work with it in code.",
   },
   {
     title: "Tailwind CSS",
     content:
-      "I love Tailwind CSS. Quick and easy to use, and the utility-first approach is a game-changer.",
+      "I like keeping responsive styles next to the component. On this site, Tailwind handles the switch from a sidebar to a bottom bar.",
   },
   {
     title: "HTML",
     content:
-      "HTML has a bunch of useful tags that we can use to really make our websites shine.",
+      "The links in my introduction are plain HTML. They work without JavaScript, so you can jump to Projects or email me.",
   },
   {
     title: "CSS",
-    content: "CSS is what makes everything beautiful.",
+    content:
+      "The falling characters in the background move with CSS keyframes. If you prefer reduced motion, they stay still.",
   },
 ];

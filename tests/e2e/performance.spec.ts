@@ -11,6 +11,9 @@ test("the hero and its ASCII poster render before hydration", async ({
   await expect(page.locator("#ascii").locator("..")).toHaveCSS("opacity", "1");
   await expect(page.locator(poster)).toHaveText(/\S/);
   await expect(page.locator(poster)).toBeInViewport();
+  const heading = page.getByRole("heading", { name: "James Lim", level: 1 });
+  await expect(heading.locator("svg")).toBeInViewport();
+  await expect(heading.locator("text")).toHaveCount(8);
   await page.close();
 });
 

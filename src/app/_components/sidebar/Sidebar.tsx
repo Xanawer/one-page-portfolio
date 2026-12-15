@@ -48,7 +48,7 @@ const Sidebar = ({ sections, activeId, scrollTo }: Props) => {
         <motion.div
           variants={linkVariants}
           animate={isActive ? "hoverLine" : "normal"}
-          className="ml-[18px] mt-6 w-fit"
+          className="sidebar-label mt-4 ml-[18px] w-fit"
         >
           <Link
             href={`#${link}`}
@@ -77,70 +77,69 @@ const Sidebar = ({ sections, activeId, scrollTo }: Props) => {
   }
 
   return (
-    <aside
-      className="portfolio-sidebar fixed inset-y-0 left-0 z-[99] hidden w-72 overflow-y-auto border-r border-white/10 bg-shell/40 shadow-lg backdrop-blur-xs md:flex lg:w-80"
-    >
-      <div className="flex min-h-full w-full flex-col items-center justify-center py-8">
-        <div className="flex flex-col items-start justify-start px-10 *:py-2">
-          <div className="flex items-center gap-2 py-0! font-mono text-[0.65rem] uppercase tracking-widest text-gray-400">
-            <span
-              aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"
-            />
-            Open to opportunities
+    <aside className="portfolio-sidebar fixed inset-y-0 left-0 z-[99] hidden w-72 flex-col border-r border-white/10 bg-shell/40 pb-20 shadow-lg backdrop-blur-xs lg:w-80 sidebar:flex">
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="flex min-h-full w-full flex-col items-center justify-center py-5">
+          <div className="flex w-full flex-col items-start justify-start px-10 *:py-2">
+            <div className="flex items-center gap-2 py-0! font-mono text-[0.65rem] tracking-widest text-gray-400 uppercase">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"
+              />
+              Open to opportunities
+            </div>
+            <p className="font-mono text-sm font-semibold">
+              <i> James </i> Lim Zhong Zhi
+            </p>
+            <p className="font-mono text-xs">
+              <span className="border-b border-cyan-300/70 pb-0.5 text-cyan-200">
+                Full-Stack Developer
+              </span>
+            </p>
+            <p className="sidebar-bio font-mono text-xs leading-relaxed text-pretty text-gray-400">
+              Based in Singapore. I build web apps and open-source tools for
+              developers, including Asciility.
+            </p>
           </div>
-          <p className="font-mono text-sm font-semibold">
-            <i> James </i> Lim Zhong Zhi
-          </p>
-          <p className="relative font-mono text-xs">
-            <u className="before:absolute before:-inset-1 before:bottom-0 before:z-0 before:block before:-skew-y-3 before:bg-gray-800 hover:before:bg-transparent hover:before:transition-all">
-              Full-Stack Developer
-            </u>
-          </p>
-          <p className="text-pretty font-mono text-xs leading-relaxed text-gray-400">
-            I am a full-stack developer with a passion for web development.
-            Intensely passionate about new Javascript technologies. Dreams of
-            being an open-source developer and contributing to the community.
-          </p>
-        </div>
-        <motion.div
-          variants={motionVariants}
-          className="mt-6 flex w-full flex-col items-start gap-4 px-10"
-        >
-          <Link
-            href="https://www.linkedin.com/in/Xanawer"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-2xl border-2 border-dashed border-white px-4 py-2 font-mono text-xs uppercase transition-all duration-300 hover:translate-x-[-4px] hover:translate-y-[-4px] hover:rounded-md hover:shadow-[4px_4px_0px_white] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-300"
+          <motion.div
+            variants={motionVariants}
+            className="mt-3 flex w-full flex-col items-start gap-2 px-10"
           >
-            View Resume
-          </Link>
-          <ul className="flex items-center justify-start gap-2">
-            {SOCIALS.map(({ icon: Icon, label, href }) => (
-              <motion.li key={href} whileHover={{ y: -6 }}>
-                <Link
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:text-cyan-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-300"
-                >
-                  <Icon size={22} aria-hidden="true" />
-                </Link>
-              </motion.li>
+            <Link
+              href="https://www.linkedin.com/in/Xanawer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl border-2 border-dashed border-white px-4 py-2 font-mono text-xs uppercase transition-all duration-300 hover:translate-x-[-4px] hover:translate-y-[-4px] hover:rounded-md hover:shadow-[4px_4px_0px_white] focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-hidden"
+            >
+              View LinkedIn
+            </Link>
+            <ul className="flex items-center justify-start gap-2">
+              {SOCIALS.map(({ icon: Icon, label, href }) => (
+                <motion.li key={href} whileHover={{ y: -6 }}>
+                  <Link
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:text-cyan-300 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-hidden"
+                  >
+                    <Icon size={22} aria-hidden="true" />
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+          <nav
+            aria-label="Section links"
+            className="portfolio-links flex w-full flex-col items-start justify-start px-10 py-3"
+          >
+            {sections.map((section, index) => (
+              <React.Fragment key={section.id}>
+                {hoveredLinks(section.label, section.id, index)}
+              </React.Fragment>
             ))}
-          </ul>
-        </motion.div>
-        <nav
-          aria-label="Section links"
-          className="portfolio-links flex w-full flex-col items-start justify-start px-10 py-8 lg:py-12"
-        >
-          {sections.map((section, index) => (
-            <React.Fragment key={section.id}>
-              {hoveredLinks(section.label, section.id, index)}
-            </React.Fragment>
-          ))}
-        </nav>
+          </nav>
+        </div>
       </div>
     </aside>
   );

@@ -2,65 +2,58 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Mail } from "lucide-react";
-import { Github, Linkedin } from "../common/social-icons";
+import { Github } from "../common/social-icons";
 import DottedButton from "../common/DottedButton";
-
-const EMAIL = "hello@jameslimzz.me";
-
-const LINKS = [
-  {
-    icon: Linkedin,
-    label: "linkedin.com/in/Xanawer",
-    href: "https://www.linkedin.com/in/Xanawer",
-  },
-  {
-    icon: Github,
-    label: "github.com/Xanawer",
-    href: "https://www.github.com/Xanawer",
-  },
-] as const;
+import { EMAIL } from "../content/content";
 
 function CopyEmail() {
-  const [copied, setCopied] = useState(false);
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const copied = result === "copied";
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 1_800);
+    if (!result) return;
+    const timer = window.setTimeout(() => setResult(null), 3_000);
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [result]);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
+      setResult("copied");
     } catch {
-      // Clipboard unavailable — the mailto link next to this still works.
+      setResult("failed");
     }
   }
 
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <Link
-        href={`mailto:${EMAIL}`}
-        className="flex min-w-0 items-center gap-2 break-all opacity-80 transition-opacity hover:opacity-100"
-      >
-        <Mail size={20} aria-hidden="true" />
-        {EMAIL}
-      </Link>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? "Email copied" : "Copy email address"}
-        className="rounded-base border-2 border-white/40 p-1 text-white/70 transition-all hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-300"
-      >
-        {copied ? (
-          <Check size={14} aria-hidden="true" />
-        ) : (
-          <Copy size={14} aria-hidden="true" />
-        )}
-      </button>
-      <span role="status" className="sr-only">
-        {copied ? "Email address copied to clipboard" : ""}
+    <div>
+      <div className="flex min-w-0 items-center gap-2">
+        <Link
+          href={`mailto:${EMAIL}`}
+          className="flex min-h-10 min-w-0 items-center gap-2 break-all opacity-90 transition-opacity hover:opacity-100"
+        >
+          <Mail size={20} aria-hidden="true" />
+          {EMAIL}
+        </Link>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? "Email copied" : "Copy email address"}
+          className="grid size-10 shrink-0 place-items-center rounded-base border-2 border-white/40 p-1 text-white/70 transition-all hover:border-cyan-300 hover:text-cyan-300 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-hidden"
+        >
+          {copied ? (
+            <Check size={14} aria-hidden="true" />
+          ) : (
+            <Copy size={14} aria-hidden="true" />
+          )}
+        </button>
+      </div>
+      <span role="status" className="block text-xs text-cyan-200">
+        {copied
+          ? "Email copied"
+          : result === "failed"
+            ? "Copy unavailable. Select the email address to copy it."
+            : ""}
       </span>
     </div>
   );
@@ -68,42 +61,38 @@ function CopyEmail() {
 
 export default function Contact() {
   return (
-    <div className="mt-2 space-y-6">
-      <p className="max-w-prose text-pretty text-sm text-gray-200 max-sm:leading-relaxed sm:text-base">
-        Interested in working together or just want to say hi? Reach out —
-        I&apos;d love to hear from you.
+    <div className="mt-2 space-y-5">
+      <p className="max-w-prose text-sm text-pretty text-gray-200 max-sm:leading-relaxed sm:text-base">
+        Have a role in mind or a question about Asciility? Send me an email.
       </p>
 
       <div className="flex flex-wrap gap-3">
         <Link href={`mailto:${EMAIL}`}>
-          <DottedButton>Get in touch</DottedButton>
+          <DottedButton>Email me</DottedButton>
         </Link>
         <Link
           href="https://www.linkedin.com/in/Xanawer"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <DottedButton>View Resume</DottedButton>
+          <DottedButton>LinkedIn</DottedButton>
         </Link>
       </div>
 
-      <div className="flex flex-col gap-2 pt-2 font-mono text-sm">
+      <div className="flex flex-col gap-1 font-mono text-sm">
         <CopyEmail />
-        {LINKS.map(({ icon: Icon, label, href }) => (
-          <Link
-            key={href}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-w-0 items-center gap-2 break-all opacity-80 transition-opacity hover:opacity-100"
-          >
-            <Icon size={20} aria-hidden="true" />
-            {label}
-          </Link>
-        ))}
+        <Link
+          href="https://github.com/Xanawer"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-10 min-w-0 items-center gap-2 break-all opacity-90 transition-opacity hover:opacity-100"
+        >
+          <Github size={20} aria-hidden="true" />
+          github.com/Xanawer
+        </Link>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-6 font-mono text-[0.65rem] uppercase tracking-widest text-gray-500">
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-6 font-mono text-[0.65rem] tracking-widest text-gray-400 uppercase">
         <span>© {new Date().getFullYear()} James Lim Zhong Zhi</span>
         <span className="flex items-center gap-2">
           <span
