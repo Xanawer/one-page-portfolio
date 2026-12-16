@@ -35,6 +35,17 @@ test("security and caching headers are enforced across routes and assets", async
     "same-origin-allow-popups",
   );
   expect(home.headers()["cross-origin-resource-policy"]).toBe("same-origin");
+  expect(home.headers()["content-security-policy"]).toContain(
+    "default-src 'self'",
+  );
+  expect(home.headers()["content-security-policy-report-only"]).toBeUndefined();
+
+  const offload = await request.get("/offload");
+  expect(offload.status()).toBe(200);
+  expect(offload.headers()["content-security-policy"]).toContain(
+    "script-src 'none'",
+  );
+  expect(offload.headers()["x-frame-options"]).toBe("DENY");
 
   const frames = await request.get("/ascii/frames.json");
   expect(frames.status()).toBe(200);
@@ -43,6 +54,17 @@ test("security and caching headers are enforced across routes and assets", async
   const font = await request.get("/offload/geist.woff2");
   expect(font.status()).toBe(200);
   expect(font.headers()["cache-control"]).toContain("immutable");
+
+  const favicon = await request.get("/favicon.ico");
+  expect(favicon.status()).toBe(200);
+  expect(favicon.headers()["cross-origin-resource-policy"]).toBe(
+    "cross-origin",
+  );
+
+  const og = await request.get("/opengraph-image");
+  expect(og.status()).toBe(200);
+  expect(og.headers()["cross-origin-resource-policy"]).toBe("cross-origin");
+  expect(og.headers()["cache-control"]).toContain("max-age=86400");
 });
 
 test("SEO, OpenGraph, robots, sitemap, and web manifest are served cleanly", async ({
@@ -79,12 +101,14 @@ test("SEO, OpenGraph, robots, sitemap, and web manifest are served cleanly", asy
 
   const robots = await request.get("/robots.txt");
   expect(robots.status()).toBe(200);
+  expect(robots.headers()["cache-control"]).toContain("max-age=3600");
   const robotsText = await robots.text();
   expect(robotsText).toContain("Disallow: /api/");
   expect(robotsText).toContain("sitemap.xml");
 
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()["cache-control"]).toContain("max-age=3600");
   const sitemapText = await sitemap.text();
   expect(sitemapText).toContain("https://www.jameslimzz.me/offload");
   expect(sitemapText).toContain("https://www.jameslimzz.me/offload/privacy");
@@ -127,12 +151,16 @@ test("scroll progress bar starts at zero under reduced motion and fills on scrol
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const scaleAtTop = await page.locator(".scroll-progress-bar").evaluate((el) => {
-    const t = getComputedStyle(el).transform;
-    return t === "none" ? 1 : new DOMMatrixReadOnly(t).a;
-  });
+  const scaleAtTop = await page
+    .locator(".scroll-progress-bar")
+    .evaluate((el) => {
+      const t = getComputedStyle(el).transform;
+      return t === "none" ? 1 : new DOMMatrixReadOnly(t).a;
+    });
   expect(scaleAtTop).toBeLessThan(0.05);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
   await expect
     .poll(() =>
       page.locator(".scroll-progress-bar").evaluate((el) => {
