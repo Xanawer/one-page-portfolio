@@ -24,6 +24,7 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
+      - run: SKIP_ENV_VALIDATION=1 npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm run test
