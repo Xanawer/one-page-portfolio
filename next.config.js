@@ -4,28 +4,46 @@
  */
 await import("./src/env.js");
 
+const isVercel = Boolean(process.env.VERCEL);
+
 /**
- * Content-Security-Policy in Report-Only mode. It reports violations without
- * blocking anything, so it is safe to ship and tune before switching to an
- * enforced `Content-Security-Policy` header. Sources cover:
- *  - Clerk (auth widgets + API)
+ * Enforced Content-Security-Policy verified with zero violations across `/`,
+ * Chat + Clerk, and `/offload`. Covers:
+ *  - Clerk (production custom domain + preview/dev *.clerk.accounts.dev)
+ *  - Cloudflare Turnstile (Clerk bot protection)
  *  - Vercel Analytics / Speed Insights
- *  - the inline JSON-LD <script> in layout.tsx ('unsafe-inline')
- *  - inline styles ('unsafe-inline')
+ *  - Inline JSON-LD, Next.js hydration scripts, and inlined Tailwind CSS
  */
-const cspReportOnly = [
+const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' https://clerk.jameslimzz.me https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "connect-src 'self' https://clerk.jameslimzz.me https://*.clerk.accounts.dev https://*.clerk.com https://clerk-telemetry.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
   "worker-src 'self' blob:",
-  "frame-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com",
+  "frame-src 'self' https://clerk.jameslimzz.me https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://clerk.jameslimzz.me https://*.clerk.accounts.dev https://*.clerk.com",
   "frame-ancestors 'self'",
+  ...(isVercel ? ["upgrade-insecure-requests"] : []),
+];
+
+const csp = `${cspDirectives.join("; ")};`;
+
+// Static OAuth pages run zero JavaScript; enforce a zero-script CSP.
+const offloadCsp = [
+  "default-src 'self'",
+  "script-src 'none'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+  ...(isVercel ? ["upgrade-insecure-requests"] : []),
 ]
   .join("; ")
   .concat(";");
@@ -54,10 +72,12 @@ const securityHeaders = [
     key: "X-DNS-Prefetch-Control",
     value: "on",
   },
-  { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
+  { key: "Content-Security-Policy", value: csp },
 ];
 
 const LONG_CACHE = "public, max-age=604800, stale-while-revalidate=31536000";
+const METADATA_CACHE = "public, max-age=3600, stale-while-revalidate=86400";
+const OG_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
 const IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
 
 /** @type {import("next").NextConfig} */
@@ -96,11 +116,19 @@ const config = {
       },
       {
         source: "/offload",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+        headers: [
+          { key: "Cache-Control", value: METADATA_CACHE },
+          { key: "Content-Security-Policy", value: offloadCsp },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
       },
       {
         source: "/offload/privacy",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+        headers: [
+          { key: "Cache-Control", value: METADATA_CACHE },
+          { key: "Content-Security-Policy", value: offloadCsp },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
       },
       {
         source: "/offload/geist.woff2",
@@ -108,15 +136,35 @@ const config = {
       },
       {
         source: "/offload/:file(site\\.css|mark\\.svg|checkpoint\\.svg)",
-        headers: [{ key: "Cache-Control", value: LONG_CACHE }],
+        headers: [
+          { key: "Cache-Control", value: LONG_CACHE },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+        ],
       },
       {
-        source: "/:file(favicon\\.ico|mushroom_small\\.png|hutchinson\\.jpg|hutchinson2\\.jpg)",
-        headers: [{ key: "Cache-Control", value: LONG_CACHE }],
+        source:
+          "/:file(favicon\\.ico|mushroom_small\\.png|hutchinson\\.jpg|hutchinson2\\.jpg)",
+        headers: [
+          { key: "Cache-Control", value: LONG_CACHE },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+        ],
+      },
+      {
+        source: "/:image(opengraph-image|twitter-image)",
+        headers: [
+          { key: "Cache-Control", value: OG_CACHE },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+        ],
+      },
+      {
+        source: "/:meta(robots\\.txt|sitemap\\.xml|manifest\\.webmanifest)",
+        headers: [{ key: "Cache-Control", value: METADATA_CACHE }],
       },
       {
         source: "/api/:path*",
-        headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }],
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+        ],
       },
     ];
   },
