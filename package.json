@@ -24,7 +24,7 @@
     "@vercel/speed-insights": "^2.1.1",
     "asciility": "file:vendor/asciility-0.1.0-alpha.1.tgz",
     "drizzle-orm": "^0.45.4",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -47,7 +47,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   },
   "ct3aMetadata": {
